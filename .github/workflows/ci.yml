@@ -39,7 +39,7 @@ jobs:
                   if b.startswith(b'\xef\xbb\xbf'): bad.append((p,'BOM'))
                   try: t=b.decode('utf-8')
                   except UnicodeDecodeError as e: bad.append((p,str(e))); continue
-                  if '\xef\xbf\xbd' in t or '�' in t: bad.append((p,'mojibake'))
+                  if '\xef\xbf\xbd' in t or '\ufffd' in t: bad.append((p,'mojibake'))
                   # CRLF in text is OK on checkout; index should be LF (checked separately)
           if bad:
               print(bad); sys.exit(1)
@@ -68,16 +68,12 @@ jobs:
           $null=[System.Management.Automation.Language.Parser]::ParseInput($t,[ref]$null,[ref]$err)
           if ($err) { $err | Out-String | Write-Error; exit 1 }
 
-  generated-drift:
-    name: generated references drift
-    runs-on: ubuntu-latest
-    needs: static
-    if: false # requires LightCraft; run separately with `lightcraft.yml`
-    steps: []
 
   actionlint:
     name: actionlint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: rhysd/actionlint@v1.7.3
+      - name: Run actionlint
+        run: |
+          docker run --rm -v "$PWD":/workdir -w /workdir rhysd/actionlint:latest -color

@@ -60,7 +60,7 @@ for p in walk():
     except UnicodeDecodeError as e:
         add("ERROR","utf8",rel,f"not UTF-8: {e}"); continue
     if os.path.abspath(p) != SELF and not rel.startswith(".github") and not rel.startswith("verification"):
-        for token in ("�","�?","Гў","Ð","Ñ"):
+        for token in ("\ufffd","\ufffd?","Гў","Ð","Ñ"):
             if token in t: add("WARN","mojibake",rel,f"suspicious {token!r}")
     if os.path.abspath(p) != SELF and not p.endswith("CHANGELOG.md") and not rel.startswith(".github") and not rel.startswith("verification"):
         for tok in TYPOS:
