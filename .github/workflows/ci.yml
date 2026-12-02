@@ -49,7 +49,7 @@ jobs:
         run: python scripts/validate-docs.py . --json | python -c "import json,sys; d=json.load(sys.stdin); sys.exit(1 if d['errors'] else 0)"
       - name: no mojibake/typos
         run: |
-          if grep -RInE 'tylko|PLAСТИК|обзорсторонних|модели,сторонние|LENSUN|LIGHTCRAFT_LENSUN' --exclude-dir=.git .; then exit 1; fi
+          if grep -RInE 'tylko|PLAСТИК|обзорсторонних|модели,сторонние|LENSUN|LIGHTCRAFT_LENSUN' --exclude-dir=.git --exclude-dir=.github --exclude=validate-docs.py --exclude=CHANGELOG.md .; then exit 1; fi
 
   shell:
     name: PowerShell (Windows)
@@ -65,7 +65,9 @@ jobs:
         shell: pwsh
         run: |
           $t=[System.IO.File]::ReadAllText('scripts/start-lightcraft-app.ps1')
-          $null=[System.Management.Automation.Language.Parser]::ParseInput($t,[ref]$null,[ref]$err)
+          $tokens=$null
+          $err=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseInput($t,[ref]$tokens,[ref]$err)
           if ($err) { $err | Out-String | Write-Error; exit 1 }
 
 
