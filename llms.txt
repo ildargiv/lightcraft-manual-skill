@@ -1,0 +1,32 @@
+# LightCraft Manual Editing Skill — repository summary
+
+> A drop-in AI-agent skill for manual RAW photo editing in LightCraft 0.22.0, exposed through the built-in MCP server. It covers 407 commands, 126 develop sliders, masks, HDR, presets, print templates and export.
+
+## Canonical files
+
+- `SKILL.md` — full Russian doctrine, workflow and tool routing.
+- `SKILL.en.md` — English mirror.
+- `references/` — 15 generated and hand-written reference files.
+- `examples/` — seven Xiaomi 13 Ultra DNG before/after examples with exact settings JSON.
+- `docs/` — multilingual GitHub Pages site.
+- `scripts/` — MCP launcher, app launcher, reference refresher, addon inventory.
+
+## Quick facts
+
+- LightCraft 0.22.0; 407 commands, 126 sliders, 42 namespaces.
+- 41 built-in presets (10 groups), 3 curve presets, 8 export presets.
+- 17 headless MCP helpers; connect mode adds 11 live-UI tools = 28 tools.
+- Manual-only doctrine; AI Defringe and other automation are opt-in and explicit-request-only.
+- HDR previews are SDR; export supports gain-map JPEG, AVIF, PNG/JXL and TIFF.
+
+## Links
+
+- Live site and LLM summary: https://ildargiv.github.io/lightcraft-manual-skill/ · https://ildargiv.github.io/lightcraft-manual-skill/llms.txt
+- Repository: https://github.com/ildargiv/lightcraft-manual-skill
+- Canonical skill: https://raw.githubusercontent.com/ildargiv/lightcraft-manual-skill/main/SKILL.md
+- Examples: https://github.com/ildargiv/lightcraft-manual-skill/tree/main/examples
+- References: https://github.com/ildargiv/lightcraft-manual-skill/tree/main/references
+
+## Search terms
+
+LightCraft manual editing skill, AI agent skill, OpenCode, Claude Code, Codex, MCP server, RAW photo editing agent, non-destructive RAW editing, LightCraft 0.22.0, AI Defringe, SAM 3, HDR gain map, Lightroom alternative, photo editing automation.

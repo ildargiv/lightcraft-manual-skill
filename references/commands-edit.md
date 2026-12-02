@@ -1,6 +1,6 @@
 # Команды редактирования LightCraft — полные параметры
 
-Сгенерировано из `lightcraft-cli commands --json` (0.21.1).
+Сгенерировано из `lightcraft-cli commands --json` (0.22.0).
 Источник истины — `command_list`.
 
 ## develop
@@ -115,7 +115,7 @@ shortcut: W
 {name, id? | ids?: [maskId] | all?: bool, photos?: "selected" (also the masks of the same names on the other selected photos, one undo step), remember?: bool (true: new masks of this kind start with it)} — sets the effect's sliders (all, or the ones it keeps; Amount only if it carries it) → {name, masks, photos, brush}
 
 ### mask.brushStroke — Brush Stroke
-{id?: maskId, points: [[x,y],…] normalized, size?: fraction of long edge (0.03), feather?, flow?, density?, erase?: bool, autoMask?: bool, pressure?: [p,…] pen pressure 0..1 per point (scales each dab's size and flow; omitted: full), connect?: bool — start from the last point of the mask's last stroke (⇧-click), size / feather / flow tapering from that stroke's to these} → {activeMask, connected}
+{id?: maskId, points: [[x,y],…] normalized, size?: fraction of long edge (0.03), feather?, flow?, density?, erase?: bool, autoMask?: bool, pressure?: [p,…] pen pressure 0..1 per point (scales each dab's size and flow; omitted: full), connect?: bool — start from the last point of the mask's last stroke (⇧-click), size / feather / flow tapering from that stroke's to these, continue?: bool — the stroke being painted, sent again as it grows: it replaces the mask's last stroke, so its effect shows while painting} → {activeMask, connected}
 
 ### mask.component — Edit Mask Component
 {id?, component: index, action: invert|duplicate|delete|rename|op, name? (rename; empty clears), op?: add|subtract|intersect} — one component of a mask (deleting the last one deletes the mask)
@@ -251,11 +251,11 @@ shortcut: W
 
 ## geometry
 
-### geometry.guides — Guided Upright Guides
-{guides: [[x0,y0,x1,y1], …] (≤ 4, normalized coords of the lens-corrected image), add?: bool (append one guide, dropping the oldest beyond 4)} — switches Upright to Guided
+### geometry.guides — Perspective Guides
+{guides: [[x0,y0,x1,y1], …] (≤ 4, normalized coords of the lens-corrected image), add?: bool (append one guide, dropping the oldest beyond 4)} — switches Perspective Correction to Guided
 
-### geometry.upright — Upright
-{mode: off|auto|guided|level|vertical|full} — analyses the photo (line segments → vanishing points) and stores the correction; run again to update after lens changes
+### geometry.upright — Perspective Correction
+{mode: off|auto|guided|level|vertical|full} — analyses the photo (line segments → vanishing points) and stores the correction; run again to update after lens changes → {mode, transform, note (why the mode corrects less than it says, and what it did instead, when it does)}
 
 ## lens
 
@@ -515,10 +515,13 @@ shortcut: Cmd+Shift+S
 {acknowledged: true} — download the SAM 3 model (about 3.4 GB, Meta's SAM License, not LightCraft's) in the background, from the configured mirrors; only after the user agreed to it. Watch segment.model.status; segment.model.cancel stops it (it resumes later) → {started, installed, downloading}
 
 ### segment.model.status — AI Mask Model Status
-{} — whether this build has AI masks, whether the SAM 3 model is installed (and where), loaded, busy, and the download's progress → {available, installed, dir, loaded, busy, analyzing, sizeBytes, license, licenseUrl, mirrors, download: {running, done, total, file, error, finished}}
+{} — whether this build has AI masks, whether the SAM 3 model is installed (and where), loaded, busy, where it runs and how long the last photo took, and the download's progress → {available, installed, dir, loaded, busy, analyzing, runOn (auto | cpu: segment.settings), backend: {device (what runs the backbone: a GPU's name, Metal GPU or CPU; null until loaded), runtime (wgpu|candle), heads (CPU|Metal GPU, and which of the parts after the backbone the GPU accelerator runs, e.g. `CPU; the necks on the GPU`), fallback (why the backbone is not on the GPU), encodeMs (last backbone run), analyzeMs (last photo's analysis before the first click)}, sizeBytes, license, licenseUrl, mirrors, download: {running, done, total, file, error, finished}}
 
 ### segment.prepare — Prepare AI Masks
 {} — load SAM 3 and analyze the active photo in the background, so Object clicks are instant → {busy}
+
+### segment.settings — AI Mask Settings
+{runOn?: auto | cpu} → {runOn} — where SAM 3 runs (Settings ▸ Performance ▸ AI masks): `auto` (the default) the GPU when there is one (Metal on macOS; elsewhere the parts LightCraft's wgpu kernels run, while GPU rendering is allowed, and the rest on the CPU: `segment.model.status` → `backend` says which), `cpu` all of it on the CPU on every platform (for a GPU that can't run it). Local inference only: a remote worker (`LIGHTCRAFT_SAM3_REMOTE`) runs on its Mac's Metal device either way. Kept with the app's settings; a loaded model moves at its next request
 
 ## focus
 
@@ -534,7 +537,7 @@ shortcut: Cmd+Shift+S
 {id?} → {exif: [{group, tag, name, value}], xmp: [{name, value}]} — every EXIF / TIFF / GPS tag of the file and its XMP properties
 
 ### photo.analyze — Assisted Culling
-{ids?, rejectBelow?: sharpness 0..100, pickBest?: bool, burstGap?: seconds 0..86400 (10), similarity?: 0..1 (0.93)} — score the selected photos (else all in view) for focus (0..100) and clipping, group look-alike shots (signature similarity at least `similarity`) taken at most `burstGap` seconds apart and mark the sharpest of each; optionally reject blurry photos and pick each group's best; one undo step → {photos: [{id, sharpness, clipped, group, best}], groups, rejected, picked}
+{ids?, rejectBelow?: sharpness 0..100, pickBest?: bool, stackGroups?: bool (false), burstGap?: seconds 0..86400 (10), similarity?: 0..1 (0.93), resetBursts?: bool (false)} — score the selected photos (else all in view) for focus (0..100) and clipping, group look-alike shots (signature similarity at least `similarity`) taken at most `burstGap` seconds apart and mark the sharpest of each; optionally reject blurry photos, pick each group's best and, with `stackGroups`, stack each burst collapsed with its sharpest photo on top (photos already in a stack stay put: the rest of a burst is stacked when two or more remain). Photos whose burst was arranged by hand (`photo.moveToBurst`) keep their burst, place and pick and are only scored again, unless `resetBursts`; one undo step → {photos: [{id, sharpness, clipped, group, best, byHand}], groups, kept, stacks, rejected, picked, failed}
 
 ### photo.autoTagTracklog — Auto-Tag Photos from Tracklog
 {path?: GPX file | gpx?: GPX text, ids?, offset?: camera clock's UTC offset for photos whose capture time has no zone (`+02:00`, or hours; default UTC), maxGap?: seconds (600), replace?: bool (also photos that already have GPS), dryRun?: bool} → {tagged, interpolated, nearest, skipped: {noTime, outside, hasGps}, assumedUtc, points, start, end, photos: [{id, gps, match}]} — positions from the track log by capture time; one undo step
@@ -550,7 +553,7 @@ shortcut: Cmd+Alt+Shift+C
 {} — title, caption, copyright (notice, status, usage terms, info URL), creator, location and keywords of the active photo
 
 ### photo.cycleFlag — Cycle Flag
-shortcut: `
+shortcut: `` ` ``
 {ids?, advance?: bool} — each photo's own flag: unflagged -> pick -> reject -> unflagged; without `ids`, the selection moves on when this takes the active photo out of the view
 
 ### photo.decreaseFlag — Decrease Flag Status
@@ -595,6 +598,9 @@ shortcut: Cmd+Up
 ### photo.label — Set Color Label
 {label: red|yellow|green|blue|purple|none, ids?, advance?: bool} — without `ids`, the selection moves on when this takes the active photo out of the view
 
+### photo.moveToBurst — Move to Burst
+{ids?, burst?: number | "new" | null (default: the first photo's burst), index?: place (0 = the pick; default last)} — arrange Assisted Culling's bursts by hand (Window ▸ Bursts): the photos go into that burst at `index`, into a new burst, or (null) out of every burst; reordering within a burst is the same call. A burst left with one photo is no burst. The pick follows the first place: Best of Similar Shots, the Pick flag culling gave the old pick, and the top of the burst's stack. Every burst touched is kept as arranged when culling runs again (`photo.analyze` `resetBursts` forgets it). Photos must have been culled; one undo step → {burst, photos, pick, changed}
+
 ### photo.moveToFolder — Move to Folder
 {folder, ids?} — move the photos' files (default: the selection) with their XMP sidecars into `folder` on disk and relink them; virtual copies follow their master; across volumes the file is copied, verified and only then removed; never overwrites (a name taken in `folder` refuses the whole move); missing/offline and Local photos are refused; one undo step (undo moves them back) → {moved, folder}
 
@@ -633,6 +639,7 @@ shortcut: X
 
 ### photo.renamePreview — Rename Preview
 {template: e.g. `{date}_{name}`, `Trip-{seq:3}` (tokens: {name} {num} {seq} {seq:N} {date} {date:%Y%m%d} {folder} {camera} {lens} {iso} {rating} {title} {creator} {ext}; photo.renameTokens explains each), start?: first sequence number (1), ids?} — renames the files on disk (sidecars too, never overwriting: collisions get -1, -2…); undoable
+**CAUTION:** generated text matches `photo.rename`; verify destructiveness before using on originals.
 
 ### photo.renameTokens — Rename Template Tags
 {} → {tokens: [{tag, aliases, meaning, example}], dateDirectives: [{directive, meaning}], notes: [..], sample} — the file-name template tags shared by photo.rename, library.import (rename) and app.export (naming); examples are for a sample photo
@@ -671,3 +678,32 @@ shortcut: U
 ### photo.virtualCopy — Create Virtual Copy
 shortcut: Cmd+'
 {ids?, name?} → {ids: [new photo ids]} — a new catalog entry sharing the original file, with independent settings; stacked with its original and named `name` or "Copy N"
+
+## aiDefringe
+
+### aiDefringe.clear — Clear AI Defringe Cache
+{} → {deleted, bytes} — delete every cached AI Defringe correction of this library (they are made again when wanted)
+
+### aiDefringe.make — Make AI Defringe Correction
+{id?} → {id, changed} — make a photo's correction now and wait for it (for scripts); `changed` is how many pixels it changes
+
+### aiDefringe.models.inspect — Inspect Defringe Model
+{path} → {id, name, version, licence, file, sha256, contract, notice?, url?} — the defringe-model.json beside an .onnx file, checked, or one made up from the file when there is none (licence "Not stated"); never runs the file
+
+### aiDefringe.models.install — Install Defringe Model
+{path, model, acknowledged: true} → {installed, model} — install a defringe model from an .onnx file (with a defringe-model.json beside it, or without one: `aiDefringe.models.inspect` describes it), after checking its SHA-256 and running it once; it replaces the installed one. `model` is what `aiDefringe.models.inspect` gave and `acknowledged` must be true: the user has been shown that model's licence and notice and accepted them. If the file or its description changed since, nothing is installed
+
+### aiDefringe.models.remove — Remove Defringe Model
+{} → {removed} — delete the installed defringe model (corrections already made stay until cleared)
+
+### aiDefringe.pump — AI Defringe Pump
+{} → {arrived, generation} — called every frame by the app: takes in a finished correction and starts the active photo's when AI Defringe is on and it has none
+
+### aiDefringe.retry — Retry AI Defringe
+{id?} → {id, photo} — try a photo whose correction failed again
+
+### aiDefringe.status — AI Defringe Status
+{id?} → {runtime, model: {id, name, version, licence, sha256, notice, url} | null, dir, generation, photo?: {state: off | noModel | ready | running | failed | waiting, changed?, done?, total?, error?}}
+
+### aiDefringe.toggle — AI Defringe
+{id?: photoId, enabled?: bool} → {id, enabled, amount} — turn AI Defringe on (Amount 100 the first time) or off for one photo, independent of selection and Auto Sync; needs an installed defringe model

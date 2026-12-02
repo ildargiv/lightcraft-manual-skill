@@ -1,0 +1,18 @@
+Example photographs license
+
+The example photographs in this directory (`examples/*/original.dng`, `before.jpg`, `after.jpg`, `after-hdr-gainmap.jpg`, and copies in `docs/examples/`) are NOT part of the MIT-licensed skill software and remain the property of their author (Ildar Gaisin).
+
+Unless otherwise noted, they are included ONLY for demonstration and to reproduce the documented `lightcraft-cli render` outputs. You may:
+- view them;
+- run the shipped reproduction commands to verify the skill;
+- reference the included `examples/settings/*.json`.
+
+You may NOT, without separate written permission from the author:
+- redistribute the photographs as standalone images;
+- sell them or use them in commercial derivative works;
+- claim authorship;
+- strip/claim ownership.
+
+Shipped JPEG outputs have `metadata=none` / EXIF stripped; no location data is published. No license is granted for the photographs beyond this demonstration use. For any other use, contact the author. (If the author prefers a permissive grant such as CC BY / CC0, replace this file; this file states current status honestly and does not invent a license the author didn't grant.)
+
+See root LICENSE for the MIT skill license and NOTICE.

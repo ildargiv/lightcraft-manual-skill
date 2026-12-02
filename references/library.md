@@ -27,7 +27,9 @@
 - `keyword.create/rename/edit/merge/delete`, `keyword.list`, `keyword.sets`,
   `keyword.toggleFromSet` — дерево ключевых слов.
 - `faces.detect/index/suggest/nameFaces/setName/renamePerson/person/unnamed` — распознавание
-  лиц; модели — `faces.models.*` (YuNet — `yunet-2023mar`, версия `yunet-2023mar`).
+  лиц; модели — `faces.models.*` (YuNet, `yunet-2023mar`).
+- `segment.settings {runOn:"auto"|"cpu"}` — где работает SAM 3 (GPU/CPU); `segment.model.status`
+  показывает `backend`, `segment.prepare` готовит модель и анализ активного фото.
 - `photo.analyze` — авто-отбор резкости/повторов (`rejectBelow`, `pickBest`) — автоматика,
   по умолчанию не применяем.
 
@@ -37,6 +39,9 @@
   `album.setTarget/toggleTarget`, `album.clearQuick` (Quick Collection).
 - `stack.group/ungroup/split/setTop/moveUp/moveDown/expandAll` — стеки; `stack.auto` —
   автоматическая группировка (не использовать без просьбы).
+- `photo.moveToBurst {ids?, burst?, index?}` — ручная раскладка фото по burst-группам
+  Assisted Culling (0 = pick, default последний; `burst:"new"` — новая, `null` — без burst);
+  одно undo, работает только на уже culled-фото.
 - `photo.virtualCopy` (неразрушающая копия настроек), `photo.duplicate` (реальная копия файла),
   `photo.convertToDng`, `photo.moveToFolder`, `photo.rename`, `photo.relink`.
 - `photo.delete` (Recently Deleted), `photo.restore`, `photo.deletePermanently`,
@@ -57,7 +62,8 @@
 
 - `print.get/set/reset`, `print.cell.add/move/resize/delete/photo/page`,
   `print.layout.newPage/clear`, `print.template.list/save/apply/delete/import/export`,
-  `print.exportPdf {path}`.
+  `print.template.folder.create/delete/rename`, `print.template.move`,
+  `print.exportPdf {path}`. «User Templates» — служебная папка, её нельзя удалить/переименовать.
 - `slideshow.playback/layout/overlays/titles`, `slideshow.templates.*`,
   `slideshow.preview` (PNG/картинка), `slideshow.export {format:"pdf|jpeg|video", path, ...}`
   + `slideshow.exportStatus`, `cmd_activity_list`, `cmd_activity_cancel`.

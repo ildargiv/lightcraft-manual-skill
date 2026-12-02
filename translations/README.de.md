@@ -1,6 +1,6 @@
 # LightCraft Manual Editing Skill
 
-> Eine Skill, die einem KI-Agenten beibringt, Fotos in **LightCraft 0.21.1** komplett **von Hand** zu bearbeiten: explizite Reglerwerte, echte Maskengeometrie, echte Zeigerbewegungen. Kein `Auto`, keine Magie.
+> Eine Skill, die einem KI-Agenten beibringt, Fotos in **LightCraft 0.22.0** komplett **von Hand** zu bearbeiten: explizite Reglerwerte, echte Maskengeometrie, echte Zeigerbewegungen. Kein `Auto`, keine Magie.
 
 Sprachen: [English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [日本語](README.ja.md) · [Português (BR)](README.pt-BR.md) · [한국어](README.ko.md)
 
@@ -13,11 +13,13 @@ LightCraft ist ein quelloffener, destruktionsfreier RAW-Entwickler (eine Lightro
 ```
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # Doktrin, Arbeitsablauf, Werkzeugrouting, Fallen
-├── references/               # 12 bei Bedarf lesbare Handbücher
+├── references/               # 15 bei Bedarf lesbare Handbücher
 └── scripts/                  # MCP-Starter, App-Starter, Dokumentations-Update, Add-on-Inventar
 ```
 
-Sie deckt alle **392** Befehle, **114** Entwicklungsregler, das vollständige `develop`-JSON-Schema, alle Maskenfamilien, Punktentfernung, Point Color, HDR, Bracketing-Fusion, Export und die **41 integrierten Presets mit ihren tatsächlichen numerischen Rezepten** ab.
+Sie deckt alle **407** Befehle, **126** Entwicklungsregler, das vollständige `develop`-JSON-Schema, alle Maskenfamilien, Punktentfernung, Point Color, HDR, Bracketing-Fusion, Export und die **41 integrierten Presets mit ihren tatsächlichen numerischen Rezepten** ab.
+
+**Neu in 0.22.0:** AI Defringe (9 Befehle + `optics.aiDefringe`), SAM 3 `segment.settings` GPU/CPU, manuelles `photo.moveToBurst`, Druckvorlagen-Ordner, Process V13/V14, Lanczos-3/Gaussian-Export und Sicherheits-/Bibliotheks-Härtung.
 
 ## Installation
 
@@ -26,7 +28,7 @@ git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 ```
 
-Starten Sie Ihren Agenten neu, damit er die Skills erneut scannt. Voraussetzungen: LightCraft 0.21.1+ und Python 3 (nur für die Hilfsskripte).
+Starten Sie Ihren Agenten neu, damit er die Skills erneut scannt. Voraussetzungen: LightCraft 0.22.0+ und Python 3 (nur für die Hilfsskripte).
 
 ### Verbindung zur laufenden Anwendung (empfohlen)
 
@@ -51,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 ## Unsere Vorteile
 
 1. **Manuelles Arbeiten ist Regel, nicht Wunsch.** Ausdrücklich verboten: `develop.auto`, `develop.autoBwMix`, Auto-WB, `crop.autoStraighten`, `geometry.upright auto`, `spot.findDust`/`findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `develop.sync`/`autoSync`, `develop.matchExposure`. Zu jedem Verbot gibt es eine manuelle Alternative — explizite Zahlen und Koordinaten.
-2. **Vollständige Abdeckung der Anwendung.** 392 Befehle mit Parametern, 114 Regler mit Bereichen/Schritten/Standardwerten, vollständiges `develop`-Schema, alle 10 Maskentypen, Pinsel, Komponenten, Punkte, Rote Augen, Point Color, Lens Blur, Kurven, HSL, Farbgrading, Optik, Geometrie, Druck, Diashow und Archiv.
+2. **Vollständige Abdeckung der Anwendung.** 407 Befehle mit Parametern, 126 Regler mit Bereichen/Schritten/Standardwerten, vollständiges `develop`-Schema, alle 10 Maskentypen, Pinsel, Komponenten, Punkte, Rote Augen, Point Color, Lens Blur, Kurven, HSL, Farbgrading, Optik, Geometrie, Druck, Diashow und Archiv.
 3. **Alle Presets bis auf die Zahlen zerlegt.** Für jedes der 41 integrierten Presets wird der tatsächliche Inhalt exportiert: welche Felder es setzt und mit welchen Werten. Der Agent kann den Look **von Hand nachbauen** und an das Bild anpassen, statt einen Knopf zu drücken. Dazu 3 Punktkurven- und 8 Export-Presets.
 4. **HDR von Anfang bis Ende.** `develop.hdr` + `maxEv` + `hdr.sdr*`, Bracketing-Fusion (`merge.hdr`, `hdrBatch`, Panorama), JPEG-Export mit Gain Map (ISO 21496-1), 10-Bit-PQ/HLG-AVIF, 16-Bit-Rec.2020-PQ-PNG/JXL und 32-Bit-Float-TIFF. Mit ffprobe geprüft: `rgb48be`, `smpte2084`, `bt2020`. Vorschauen sind immer SDR — der Agent „korrigiert" kein unsichtbares HDR mit der Belichtung.
 5. **Live-UI und echte Gesten.** Der Connect-Modus liefert `screenshot`, `click`, `pointer_gesture` und `press_key`. Der Agent sieht das Ergebnis im LightCraft-Fenster und kann Pinsel- oder Verlaufsstriche mit einer echten Geste in normierten Bildkoordinaten ziehen, nicht nur per Befehl.
@@ -77,6 +79,10 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 | `references/commands-rest.md` | Bibliothek, Metadaten, Druck, Diashow, Gesichter |
 | `references/library.md` | Karte der Nicht-Bearbeitungsfunktionen |
 | `references/addons.md` | Add-ons, Modelle, Community-Projekte |
+| `references/naming.md` | Drei Namenssysteme: values, settings, Befehle |
+| `references/traps.md` | Kompakte Fallstricke |
+| `references/mcp-tools.md` | 17 Helfer + 11 Live-UI (28 gesamt) + command_run |
+| `references/manifest.json` | Version und Zähler |
 | `scripts/*` | MCP-Starter, App-Starter, Dokumentations-Update, Inventar |
 
 Seven Xiaomi 13 Ultra RAW photos from one city shoot, developed by hand. No `develop.auto`,
@@ -156,7 +162,7 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
 
 ## Grenzen
 
-- LightCraft ist alpha (0.21.1); eine offizielle Plugin-API gibt es noch nicht — „Add-ons" sind importierte Presets/Profile/Modelle und externe Werkzeuge.
+- LightCraft ist alpha (0.22.0); eine offizielle Plugin-API gibt es noch nicht — „Add-ons" sind importierte Presets/Profile/Modelle und externe Werkzeuge.
 - SAM 3 ist nicht enthalten (≈3,4 GB, Meta-Lizenz); Object/Describe-Masken benötigen es. Sky/Subject/Background funktionieren ohne.
 - LightCraft kann HDR nicht auf dem Bildschirm anzeigen: Vorschauen sind immer SDR. Beurteilen Sie HDR anhand der exportierten Gain-Map / PQ-Datei.
 - Die Drittanbieter-Repositories in `addons.md` sind inoffiziell und ungeprüft; prüfen Sie Code und Lizenzen vor der Verwendung.

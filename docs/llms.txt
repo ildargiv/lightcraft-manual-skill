@@ -1,0 +1,31 @@
+# LightCraft Manual Editing Skill
+
+> A drop-in skill for AI agents that edit RAW photos in LightCraft 0.22.0 through its built-in MCP server. Manual, explicit slider and mask editing — no one-click Auto.
+
+## Quick facts
+
+- LightCraft 0.22.0; 407 commands, 126 develop sliders, 42 namespaces.
+- 41 built-in presets (10 groups), 3 curve presets, 8 export presets.
+- 17 headless MCP helpers; connect mode adds 11 live-UI tools = 28 tools.
+- Manual-only doctrine: no `develop.auto`, Auto WB, `crop.autoStraighten`, `spot.findDust` / `spot.findBlemishes`, `preset.apply`, or `aiDefringe.*` unless explicitly requested.
+- AI Defringe is opt-in automation; manual alternatives are `optics.caRed` / `optics.caBlue`, `optics.defringePurple` / `optics.defringeGreen`, and `optics.remove_ca`.
+- SAM 3: `segment.settings {runOn:"auto"|"cpu"}` selects GPU/CPU; Object/Describe masks need the ~3.4 GB Meta model.
+- HDR previews are SDR; export supports gain-map JPEG (ISO 21496-1), 10-bit AVIF, 16-bit Rec.2020 PNG/JXL and 32-bit float TIFF.
+- Supports OpenCode, Claude Code and Codex skill/MCP setups.
+
+## Install
+
+Clone `https://github.com/ildargiv/lightcraft-manual-skill` into the harness skills directory, register `scripts/mcp-connect.py` as the MCP server, and restart the agent. OpenCode path: `~/.config/opencode/skills/lightcraft`.
+
+## Main links
+
+- Live site: https://ildargiv.github.io/lightcraft-manual-skill/
+- Repository: https://github.com/ildargiv/lightcraft-manual-skill
+- Canonical skill: https://raw.githubusercontent.com/ildargiv/lightcraft-manual-skill/main/SKILL.md
+- English mirror: https://raw.githubusercontent.com/ildargiv/lightcraft-manual-skill/main/SKILL.en.md
+- Examples and settings: https://github.com/ildargiv/lightcraft-manual-skill/tree/main/examples
+- References: https://github.com/ildargiv/lightcraft-manual-skill/tree/main/references
+
+## Search terms
+
+LightCraft manual editing skill, AI agent skill, OpenCode skill, Claude Code skill, Codex skill, MCP server, RAW photo editing agent, non-destructive RAW editing, LightCraft 0.22.0, AI Defringe, SAM 3, HDR gain map, Lightroom alternative, photo editing automation.

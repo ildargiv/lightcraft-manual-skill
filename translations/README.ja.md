@@ -1,6 +1,6 @@
 # LightCraft 手動編集スキル
 
-> AI エージェントに **LightCraft 0.21.1** での写真編集を**すべて手動**で行わせるスキルです。明示的なスライダー値、実際のマスク形状、実際のポインタ操作。`Auto` も魔法も使いません。
+> AI エージェントに **LightCraft 0.22.0** での写真編集を**すべて手動**で行わせるスキルです。明示的なスライダー値、実際のマスク形状、実際のポインタ操作。`Auto` も魔法も使いません。
 
 言語：[English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **日本語** · [Português (BR)](README.pt-BR.md) · [한국어](README.ko.md)
 
@@ -13,11 +13,13 @@ LightCraft はオープンソースの非破壊 RAW 現像ソフト（Lightroom 
 ```
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # 方針、工作流、ツールの振り分け、落とし穴
-├── references/               # 必要時に読む 12 のマニュアル
+├── references/               # 必要時に読む 15 のマニュアル
 └── scripts/                  # MCP 起動、アプリ起動、資料更新、アドオン一覧
 ```
 
-**392** すべてのコマンド、**114** の現像スライダー、完全な `develop` JSON スキーマ、すべてのマスク種類、スポット除去、Point Color、HDR、ブラケット合成、書き出し、そして **41 の内蔵プリセットとその実際の数値レシピ**を網羅しています。
+**407** すべてのコマンド、**126** の現像スライダー、完全な `develop` JSON スキーマ、すべてのマスク種類、スポット除去、Point Color、HDR、ブラケット合成、書き出し、そして **41 の内蔵プリセットとその実際の数値レシピ**を網羅しています。
+
+**0.22.0 の新機能:** AI Defringe（9 コマンド + `optics.aiDefringe`）、SAM 3 `segment.settings` の GPU/CPU、手動の `photo.moveToBurst`、印刷テンプレートのフォルダー、Process V13/V14 の描画、Lanczos-3/Gaussian 書き出し、セキュリティ/ライブラリ強化。
 
 ## インストール
 
@@ -26,7 +28,7 @@ git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 ```
 
-エージェントを再起動してスキルを再スキャンしてください。要件：LightCraft 0.21.1 以降、Python 3（補助スクリプトのみ）。
+エージェントを再起動してスキルを再スキャンしてください。要件：LightCraft 0.22.0 以降、Python 3（補助スクリプトのみ）。
 
 ### 実行中のアプリへの接続（推奨）
 
@@ -51,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 ## 私たちの利点
 
 1. **手動編集は願望ではなく規則。** `develop.auto`、`develop.autoBwMix`、Auto WB、`crop.autoStraighten`、`geometry.upright auto`、`spot.findDust`/`findBlemishes`、`lensBlur.findSubject`、`preset.apply`、`develop.sync`/`autoSync`、`develop.matchExposure` を明示的に禁止。禁止ごとに手動の代替（明示的な数値と座標）を提示します。
-2. **アプリ全体をカバー。** 392 コマンドとパラメータ、114 スライダーの範囲/刻み/既定値、完全な `develop` スキーマ、10 種類のマスク、ブラシ、コンポーネント、スポット、赤目、Point Color、Lens Blur、カーブ、HSL、カラーグレーディング、光学、ジオメトリ、印刷、スライドショー、アーカイブ。
+2. **アプリ全体をカバー。** 407 コマンドとパラメータ、126 スライダーの範囲/刻み/既定値、完全な `develop` スキーマ、10 種類のマスク、ブラシ、コンポーネント、スポット、赤目、Point Color、Lens Blur、カーブ、HSL、カラーグレーディング、光学、ジオメトリ、印刷、スライドショー、アーカイブ。
 3. **全プリセットを数値まで分解。** 41 の内蔵プリセットそれぞれについて、実際の内容（どのフィールドをどの値に設定するか）を書き出しています。エージェントはボタンを押す代わりに**手動でルックを再現**し、写真に合わせて調整できます。ポイントカーブ 3 種、書き出しプリセット 8 種も含まれます。
 4. **HDR を最初から最後まで。** `develop.hdr` + `maxEv` + `hdr.sdr*`、ブラケット合成（`merge.hdr`、`hdrBatch`、パノラマ）、ゲインマップ JPEG 書き出し（ISO 21496-1）、10bit PQ/HLG AVIF、16bit Rec.2020 PQ PNG/JXL、32bit float TIFF。ffprobe で検証済み：`rgb48be`、`smpte2084`、`bt2020`。プレビューは常に SDR なので、エージェントは見えない HDR を露光で「修正」しません。
 5. **ライブ UI と本物のジェスチャ。** connect モードは `screenshot`、`click`、`pointer_gesture`、`press_key` を提供。エージェントは LightCraft のウィンドウで結果を確認でき、正規化画像座標で実際のジェスチャによりブラシやグラデーションを描けます。
@@ -77,6 +79,10 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 | `references/commands-rest.md` | ライブラリ、メタデータ、印刷、スライドショー、顔 |
 | `references/library.md` | 編集以外の機能マップ |
 | `references/addons.md` | アドオン、モデル、コミュニティプロジェクト |
+| `references/naming.md` | 3 つの命名体系: values、settings、コマンド |
+| `references/traps.md` | コンパクトな落とし穴 |
+| `references/mcp-tools.md` | 17 ヘルパー + 11 ライブ UI（合計 28）+ command_run |
+| `references/manifest.json` | バージョンとカウント |
 | `scripts/*` | MCP 起動、アプリ起動、資料更新、アドオン一覧 |
 
 Seven Xiaomi 13 Ultra RAW photos from one city shoot, developed by hand. No `develop.auto`,
@@ -156,7 +162,7 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
 
 ## 制限
 
-- LightCraft は alpha（0.21.1）で、公式プラグイン API はまだありません — 「アドオン」とは読み込んだプリセット/プロファイル/モデルと外部ツールのことです。
+- LightCraft は alpha（0.22.0）で、公式プラグイン API はまだありません — 「アドオン」とは読み込んだプリセット/プロファイル/モデルと外部ツールのことです。
 - SAM 3 は同梱されません（約 3.4 GB、Meta ライセンス）。Object/Describe マスクには必要です。Sky/Subject/Background は不要です。
 - LightCraft は HDR を画面に表示できません：プレビューは常に SDR です。HDR は書き出されたゲインマップ / PQ ファイルで判断してください。
 - `addons.md` のサードパーティリポジトリは非公式かつ未検証です。使用前にコードとライセンスを確認してください。

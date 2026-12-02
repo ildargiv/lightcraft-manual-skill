@@ -1,6 +1,6 @@
 # LightCraft Manual Editing Skill
 
-> Une skill qui apprend à un agent IA à retoucher des photos dans **LightCraft 0.21.1** entièrement **à la main** : valeurs explicites des curseurs, vraie géométrie de masques, vrais gestes du pointeur. Pas de `Auto`, pas de magie.
+> Une skill qui apprend à un agent IA à retoucher des photos dans **LightCraft 0.22.0** entièrement **à la main** : valeurs explicites des curseurs, vraie géométrie de masques, vrais gestes du pointeur. Pas de `Auto`, pas de magie.
 
 Langues : [English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Português (BR)](README.pt-BR.md) · [한국어](README.ko.md)
 
@@ -13,11 +13,13 @@ LightCraft est un développeur RAW open source et non destructif (alternative à
 ```
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # doctrine, flux de travail, routage des outils, pièges
-├── references/               # 12 manuals consultables à la demande
+├── references/               # 15 manuals consultables à la demande
 └── scripts/                  # lanceur MCP, lanceur de l'app, rafraîchissement, inventaire des modules
 ```
 
-Elle couvre les **392** commandes, les **114** curseurs de développement, le schéma complet de `develop`, toutes les familles de masques, la suppression de points, Point Color, le HDR, la fusion de bracketing, l'export et les **41 préréglages intégrés avec leurs recettes numériques réelles**.
+Elle couvre les **407** commandes, les **126** curseurs de développement, le schéma complet de `develop`, toutes les familles de masques, la suppression de points, Point Color, le HDR, la fusion de bracketing, l'export et les **41 préréglages intégrés avec leurs recettes numériques réelles**.
+
+**Nouveau dans 0.22.0 :** AI Defringe (9 commandes + `optics.aiDefringe`), SAM 3 `segment.settings` GPU/CPU, `photo.moveToBurst` manuel, dossiers de modèles d’impression, rendu Process V13/V14, export Lanczos-3/Gaussian et renforcement sécurité/bibliothèque.
 
 ## Installation
 
@@ -26,7 +28,7 @@ git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 ```
 
-Redémarrez votre agent pour qu'il rescanne les skills. Prérequis : LightCraft 0.21.1+ et Python 3 (uniquement pour les scripts utilitaires).
+Redémarrez votre agent pour qu'il rescanne les skills. Prérequis : LightCraft 0.22.0+ et Python 3 (uniquement pour les scripts utilitaires).
 
 ### Connexion à l'application en direct (recommandé)
 
@@ -51,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 ## Nos atouts
 
 1. **Le travail manuel est une règle, pas un souhait.** Interdit explicitement `develop.auto`, `develop.autoBwMix`, Auto WB, `crop.autoStraighten`, `geometry.upright auto`, `spot.findDust`/`findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `develop.sync`/`autoSync` et `develop.matchExposure`. Chaque interdiction s'accompagne d'un remplacement manuel : nombres et coordonnées explicites.
-2. **Couverture complète de l'application.** 392 commandes documentées, 114 curseurs avec plages/pas/valeurs par défaut, schéma `develop` complet, les 10 types de masques, pinceaux, composants, points, yeux rouges, Point Color, Lens Blur, courbes, HSL, étalonnage, optique, géométrie, impression, diaporama et archives.
+2. **Couverture complète de l'application.** 407 commandes documentées, 126 curseurs avec plages/pas/valeurs par défaut, schéma `develop` complet, les 10 types de masques, pinceaux, composants, points, yeux rouges, Point Color, Lens Blur, courbes, HSL, étalonnage, optique, géométrie, impression, diaporama et archives.
 3. **Tous les préréglages décomposés en chiffres.** Pour chacun des 41 presets intégrés, le contenu réel est exporté : quels champs sont fixés et à quelles valeurs. L'agent peut **reproduire le look à la main** et l'adapter à chaque image au lieu d'appuyer sur un bouton. S'y ajoutent 3 presets de courbe et 8 d'export.
 4. **HDR de bout en bout.** `develop.hdr` + `maxEv` + `hdr.sdr*`, fusion de bracketing (`merge.hdr`, `hdrBatch`, panorama), export JPEG à gain map (ISO 21496-1), AVIF 10 bits PQ/HLG, PNG/JXL Rec.2020 PQ 16 bits et TIFF float 32 bits. Vérifié avec ffprobe : `rgb48be`, `smpte2084`, `bt2020`. Les aperçus sont toujours SDR — l'agent ne « corrige » pas un HDR invisible avec l'exposition.
 5. **Interface en direct et vrais gestes.** Le mode connect fournit `screenshot`, `click`, `pointer_gesture` et `press_key`. L'agent voit le résultat dans la fenêtre LightCraft et peut tracer un pinceau ou un dégradé par un vrai geste en coordonnées normalisées, pas seulement par commandes.
@@ -77,6 +79,10 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 | `references/commands-rest.md` | Bibliothèque, métadonnées, impression, diaporama, visages |
 | `references/library.md` | Carte des fonctions hors édition |
 | `references/addons.md` | Modules, modèles et projets communautaires |
+| `references/naming.md` | Trois systèmes de noms : values, settings, commandes |
+| `references/traps.md` | Pièges compacts |
+| `references/mcp-tools.md` | 17 helpers + 11 UI live (28 total) + command_run |
+| `references/manifest.json` | Version et compteurs |
 | `scripts/*` | Lanceur MCP, lanceur d'app, rafraîchissement, inventaire |
 
 Seven Xiaomi 13 Ultra RAW photos from one city shoot, developed by hand. No `develop.auto`,
@@ -156,7 +162,7 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
 
 ## Limites
 
-- LightCraft est en alpha (0.21.1) et n'a pas encore d'API de plugins officielle — les « modules » sont des presets/profils/modèles importés et des utilitaires externes.
+- LightCraft est en alpha (0.22.0) et n'a pas encore d'API de plugins officielle — les « modules » sont des presets/profils/modèles importés et des utilitaires externes.
 - SAM 3 n'est pas fourni (≈3,4 Go, licence Meta) ; les masques Object/Describe en ont besoin. Sky/Subject/Background fonctionnent sans lui.
 - LightCraft ne peut pas afficher le HDR à l'écran : les aperçus sont toujours SDR. Jugez le HDR d'après la gain map / le fichier PQ exporté.
 - Les dépôts tiers listés dans `addons.md` sont non officiels et non vérifiés ; examinez le code et les licences avant utilisation.

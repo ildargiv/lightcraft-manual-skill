@@ -1,3 +1,21 @@
 User-agent: *
 Allow: /
+
+# AI crawlers are explicitly allowed; the LLM-readable summary is at /llms.txt.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
 Sitemap: https://ildargiv.github.io/lightcraft-manual-skill/sitemap.xml
+# LLM-readable summary: https://ildargiv.github.io/lightcraft-manual-skill/llms.txt

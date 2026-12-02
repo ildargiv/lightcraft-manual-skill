@@ -3,7 +3,7 @@
 ## Что это
 
 Обычный (SDR) рендер имеет белый = 1.0. В режиме HDR LightCraft хранит света **выше** SDR-белого
-до `2^max_ev` и отдаёт их в HDR-экспорт. В 0.21.1 приложение **не умеет показывать HDR на
+до `2^max_ev` и отдаёт их в HDR-экспорт. В 0.22.0 приложение **не умеет показывать HDR на
 экране** (лог: `display: SDR`), поэтому `render_preview` — всегда SDR-рендишн; видеть «лишние»
 стапы можно только в экспортированном HDR-файле.
 
@@ -79,7 +79,7 @@
 | JPEG XL | 16-bit Rec.2020 PQ |
 | TIFF | 32-bit float со значениями >1 (linear) |
 
-Проверено на 0.21.1: экспорт `hdr:true, format:"png", bitDepth:16, colorSpace:"rec2020"`
+Проверено на 0.21.1/0.22.0: экспорт `hdr:true, format:"png", bitDepth:16, colorSpace:"rec2020"`
 даёт `pix_fmt=rgb48be`, `color_transfer=smpte2084`, `color_primaries=bt2020` (ffprobe).
 JPEG содержит маркеры `hdrgm` / `urn:iso:std:iso:ts:21496` — это gain map.
 

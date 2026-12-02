@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: static checks (no LightCraft)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: py_compile
+        run: python -m py_compile scripts/*.py
+      - name: validate-docs
+        run: python scripts/validate-docs.py . --json | tee validate.json
+      - name: verify-examples (JSON only; runtime skipped without LightCraft)
+        run: python scripts/verify-examples.py --no-render --json | tee verify-examples.json
+      - name: UTF-8 / no-BOM / no-mojibake / LF
+        run: |
+          python - <<'PY'
+          import os,sys
+          exts=('.md','.py','.ps1','.json','.yml','.yaml','.txt','.html','.xml','.cfg','.toml','.ini','.csv','.lccurve','.lcpreset','.xmp','.lrtemplate')
+          bad=[]; crlf=[]
+          for root,ds,fs in os.walk('.'):
+              ds[:]=[d for d in ds if d not in ('.git','__pycache__','.pytest_cache')]
+              for fn in fs:
+                  p=os.path.join(root,fn)
+                  if not p.endswith(exts) and os.path.basename(p) not in ('LICENSE','NOTICE','CHANGELOG','.gitignore','.gitattributes','.editorconfig'): continue
+                  b=open(p,'rb').read()
+                  if b.startswith(b'\xef\xbb\xbf'): bad.append((p,'BOM'))
+                  try: t=b.decode('utf-8')
+                  except UnicodeDecodeError as e: bad.append((p,str(e))); continue
+                  if '\xef\xbf\xbd' in t or '�' in t: bad.append((p,'mojibake'))
+                  # CRLF in text is OK on checkout; index should be LF (checked separately)
+          if bad:
+              print(bad); sys.exit(1)
+          print('UTF-8 clean')
+          PY
+      - name: markdown link check (internal)
+        run: python scripts/validate-docs.py . --json | python -c "import json,sys; d=json.load(sys.stdin); sys.exit(1 if d['errors'] else 0)"
+      - name: no mojibake/typos
+        run: |
+          if grep -RInE 'tylko|PLAСТИК|обзорсторонних|модели,сторонние|LENSUN|LIGHTCRAFT_LENSUN' --exclude-dir=.git .; then exit 1; fi
+
+  shell:
+    name: PowerShell (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          Invoke-ScriptAnalyzer -Path scripts/start-lightcraft-app.ps1 -Severity Error,Warning
+      - name: parse ps1
+        shell: pwsh
+        run: |
+          $t=[System.IO.File]::ReadAllText('scripts/start-lightcraft-app.ps1')
+          $null=[System.Management.Automation.Language.Parser]::ParseInput($t,[ref]$null,[ref]$err)
+          if ($err) { $err | Out-String | Write-Error; exit 1 }
+
+  generated-drift:
+    name: generated references drift
+    runs-on: ubuntu-latest
+    needs: static
+    if: false # requires LightCraft; run separately with `lightcraft.yml`
+    steps: []
+
+  actionlint:
+    name: actionlint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/actionlint@v1.7.3

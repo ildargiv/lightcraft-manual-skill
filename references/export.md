@@ -38,6 +38,8 @@ AVIF всегда sRGB; lossy JXL пишет adobeRgb/proPhoto как rec2020.
 
 `sharpen`: `none | screen | matte | glossy`; `sharpenAmount`: `low | standard | high`.
 Это **выводная** резкость поверх `detail.sharpenAmount` — для web обычно `screen/standard`.
+0.22.0: уменьшение размера — Lanczos-3; выводная резкость — Gaussian luma unsharp mask
+(не старый box/другой фильтр); точность выдержки в метаданных сохраняется.
 
 `metadata`: `all | allExceptCamera | copyright | none`; `removeLocation:true`; `ppi`
 (по умолчанию 240, для печати 300).
@@ -72,7 +74,8 @@ AVIF всегда sRGB; lossy JXL пишет adobeRgb/proPhoto как rec2020.
 
 `export {hdr:true, ...}` — см. `references/hdr.md`. Кратко: JPEG → gain map ISO 21496-1,
 AVIF → 10-bit PQ/HLG, PNG/JXL → 16-bit Rec.2020 PQ, TIFF → 32-bit float.
-Требует `develop.hdr.enabled:true`, иначе выйдет обычный SDR.
+Требует `develop.hdr.enabled:true`, иначе выйдет обычный SDR. 0.22.0: HDR PNG идёт через
+общий encoder; gain map пишется через `craft-gainmap`.
 
 ## Дополнительно
 

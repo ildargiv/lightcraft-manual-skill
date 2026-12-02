@@ -1,6 +1,6 @@
 # LightCraft Manual Editing Skill
 
-> Навык для ИИ-агента, который редактирует фото в **LightCraft 0.21.1** исключительно **руками**: явные значения слайдеров, реальная геометрия масок, настоящие жесты указателем. Никакого `Auto`, никакой магии.
+> Навык для ИИ-агента, который редактирует фото в **LightCraft 0.22.0** исключительно **руками**: явные значения слайдеров, реальная геометрия масок, настоящие жесты указателем. Никакого `Auto`, никакой магии.
 
 Языки: [English](../README.md) · **Русский** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Português (BR)](README.pt-BR.md) · [한국어](README.ko.md)
 
@@ -13,11 +13,13 @@ LightCraft — это открытый неразрушающий RAW-редак
 ```
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # доктрина, рабочий процесс, маршрутизация инструментов, ловушки
-├── references/               # 12 справочников, читаются по мере необходимости
+├── references/               # 15 справочников, читаются по мере необходимости
 └── scripts/                  # запуск MCP, запуск приложения, обновление справочников, инвентаризация дополнений
 ```
 
-Он охватывает все **392** команды LightCraft, **114** слайдеров, полную схему `develop` JSON, все семейства масок, удаление точек, Point Color, HDR, склейку брекетов, экспорт и **41 встроенный пресет с их реальными числовыми рецептами**.
+Он охватывает все **407** команды LightCraft, **126** слайдеров, полную схему `develop` JSON, все семейства масок, удаление точек, Point Color, HDR, склейку брекетов, экспорт и **41 встроенный пресет с их реальными числовыми рецептами**.
+
+**Новое в 0.22.0:** AI Defringe (9 команд + `optics.aiDefringe`), SAM 3 `segment.settings` GPU/CPU, ручной `photo.moveToBurst`, папки шаблонов печати, рендеринг Process V13/V14, экспорт Lanczos-3/Gaussian и усиление безопасности/библиотеки.
 
 ## Установка
 
@@ -26,7 +28,7 @@ git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 ```
 
-Перезапустите агента, чтобы он пересканировал навыки. Требования: LightCraft 0.21.1+, Python 3 (только для вспомогательных скриптов).
+Перезапустите агента, чтобы он пересканировал навыки. Требования: LightCraft 0.22.0+, Python 3 (только для вспомогательных скриптов).
 
 ### Подключение к живому приложению (рекомендуется)
 
@@ -51,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 ## Наши достоинства
 
 1. **Ручная правка как правило, а не пожелание.** Прямой запрет на `develop.auto`, `develop.autoBwMix`, Auto WB, `crop.autoStraighten`, `geometry.upright auto`, `spot.findDust`/`findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `develop.sync`/`autoSync`, `develop.matchExposure`. Для каждого запрета указана ручная замена — явные числа и координаты.
-2. **Полный охват программы.** 392 команды с параметрами, 114 слайдеров с диапазонами/шагами/дефолтами, полная схема `develop` JSON, все 10 типов масок, кисти, компоненты, точки, red eye, Point Color, Lens Blur, кривые, HSL, цветокоррекция, оптика, геометрия, печать, слайдшоу, архив.
+2. **Полный охват программы.** 407 команды с параметрами, 126 слайдеров с диапазонами/шагами/дефолтами, полная схема `develop` JSON, все 10 типов масок, кисти, компоненты, точки, red eye, Point Color, Lens Blur, кривые, HSL, цветокоррекция, оптика, геометрия, печать, слайдшоу, архив.
 3. **Все пресеты разобраны до чисел.** Для каждого из 41 встроенного пресета выгружено фактическое содержимое: какие поля и какие значения он задаёт. Агент может **воспроизвести look руками** и довести его под кадр, а не нажимать кнопку. Плюс 3 point-curve и 8 export-пресетов.
 4. **HDR от начала до конца.** `develop.hdr` + `maxEv` + `hdr.sdr*`, склейка брекетов (`merge.hdr`, `hdrBatch`, панорама), экспорт gain-map JPEG (ISO 21496-1), 10-bit PQ/HLG AVIF, 16-bit Rec.2020 PQ PNG/JXL, 32-bit float TIFF. Проверено через ffprobe: `rgb48be`, `smpte2084`, `bt2020`. Превью всегда SDR — агент не «исправляет» невидимый HDR экспозицией.
 5. **Живой UI и настоящие жесты.** Connect-режим даёт `screenshot`, `click`, `pointer_gesture`, `press_key`. Агент видит результат в окне LightCraft и может провести кисть или градиент реальным жестом в нормализованных координатах кадра, а не только командами.
@@ -77,6 +79,10 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 | `references/commands-rest.md` | Библиотека, метаданные, печать, слайдшоу, лица |
 | `references/library.md` | Карта не-редакторских возможностей |
 | `references/addons.md` | Дополнения, модели, сторонние проекты |
+| `references/naming.md` | Три системы имён: values, settings, команды |
+| `references/traps.md` | Компактные ловушки |
+| `references/mcp-tools.md` | 17 helper + 11 live UI (всего 28) + command_run |
+| `references/manifest.json` | Версия и счётчики |
 | `scripts/*` | Запуск MCP, запуск приложения, обновление справочников, инвентаризация |
 
 Seven Xiaomi 13 Ultra RAW photos from one city shoot, developed by hand. No `develop.auto`,
@@ -156,7 +162,7 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
 
 ## Ограничения
 
-- LightCraft находится в стадии alpha (0.21.1); официального plugin API пока нет — «дополнения» это импортируемые пресеты/профили/модели и внешние утилиты.
+- LightCraft находится в стадии alpha (0.22.0); официального plugin API пока нет — «дополнения» это импортируемые пресеты/профили/модели и внешние утилиты.
 - SAM 3 не входит в поставку (≈3.4 ГБ, лицензия Meta); для масок Object/Describe он нужен. Sky/Subject/Background работают без него.
 - LightCraft не умеет показывать HDR на экране: превью всегда SDR. О HDR судить по экспортированному gain map / PQ-файлу.
 - Сторонние репозитории из `addons.md` неофициальны и не проверены; изучайте код и лицензии перед использованием.

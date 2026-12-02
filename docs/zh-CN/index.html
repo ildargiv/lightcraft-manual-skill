@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RAW 照片自动优化 — LightCraft 手动修图技能</title>
-<meta name="description" content="RAW 照片自动优化 — LightCraft 手动修图技能">
-<meta name="keywords" content="automatic photo improvement, AI photo enhancer, RAW file editor, RAW photo editing software, HDR photo editing, Lightroom alternative, non-destructive RAW workflow, MCP photo editing agent, photo enhancement automation, Xiaomi 13 Ultra RAW">
-<meta name="robots" content="index,follow">
+<title>LightCraft 0.22.0 手动修图技能 — 面向 AI 智能体的 MCP RAW 编辑技能（OpenCode、Claude Code、Codex）</title>
+<meta name="description" content="LightCraft 0.22.0 的面向 AI 智能体的手动 RAW 编辑技能：407 条命令、126 个滑块、蒙版、AI Defringe、SAM 3、HDR、预设、打印模板和 Lanczos/Gaussian 导出。适用于 OpenCode、Claude Code、Codex 的 MCP 技能。">
+<meta name="keywords" content="LightCraft 手动修图技能, AI 智能体技能, OpenCode, Claude Code, Codex, MCP 服务器, RAW 编辑, 非破坏性 RAW 编辑, LightCraft 0.22.0, AI Defringe, SAM 3, HDR 增益图, Lightroom 替代">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Ildar Gaisin">
+<meta name="theme-color" content="#111318">
 <link rel="canonical" href="https://ildargiv.github.io/lightcraft-manual-skill/zh-CN/">
 <link rel="alternate" hreflang="en" href="https://ildargiv.github.io/lightcraft-manual-skill/">
 <link rel="alternate" hreflang="ru" href="https://ildargiv.github.io/lightcraft-manual-skill/ru/">
@@ -26,7 +28,7 @@
 <meta name="twitter:title" content="RAW 照片自动优化 — LightCraft 手动修图技能">
 <meta name="twitter:description" content="RAW 照片自动优化 — LightCraft 手动修图技能">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/ildargiv/lightcraft-manual-skill/main/examples/01-river-hdr/after.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LightCraft Manual Editing Skill", "description": "AI-agent skill for automatic photo improvement of RAW files in LightCraft. The agent sets every slider explicitly: HDR, masks, presets, non-destructive export.", "applicationCategory": "PhotoEditingSoftware", "operatingSystem": "Windows, macOS, Linux", "url": "https://ildargiv.github.io/lightcraft-manual-skill/", "softwareVersion": "0.21.1", "license": "https://opensource.org/licenses/MIT", "author": {"@type": "Person", "name": "Ildar Gaisin"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "keywords": "automatic photo improvement, AI photo enhancer, RAW file editor, RAW photo editing, HDR photos, Lightroom alternative, non-destructive RAW workflow, MCP photo agent, photo retouching automation"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LightCraft 0.22.0 手动修图技能 — 面向 AI 智能体的 MCP RAW 编辑技能（OpenCode、Claude Code、Codex）","description":"LightCraft 0.22.0 的面向 AI 智能体的手动 RAW 编辑技能：407 条命令、126 个滑块、蒙版、AI Defringe、SAM 3、HDR、预设、打印模板和 Lanczos/Gaussian 导出。适用于 OpenCode、Claude Code、Codex 的 MCP 技能。","applicationCategory":"PhotoEditingSoftware","operatingSystem":"Windows, macOS, Linux","url":"https://ildargiv.github.io/lightcraft-manual-skill/zh-CN/","softwareVersion":"0.22.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Ildar Gaisin"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"keywords":"LightCraft 手动修图技能, AI 智能体技能, OpenCode, Claude Code, Codex, MCP 服务器, RAW 编辑, 非破坏性 RAW 编辑, LightCraft 0.22.0, AI Defringe, SAM 3, HDR 增益图, Lightroom 替代","codeRepository":"https://github.com/ildargiv/lightcraft-manual-skill"}</script>
 <style>
 :root{color-scheme:dark;--bg:#111318;--card:#1a1d24;--fg:#e8eaf0;--muted:#a4abb8;--acc:#f2a516;--line:#2c313b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -47,28 +49,29 @@ img{max-width:100%;border-radius:8px;border:1px solid var(--line);margin:8px 0}
 <body>
 <header>
 <p class="lang"><a href="../">English</a> · <a href="../ru/">Русский</a> · <a href="./">简体中文</a> · <a href="../es/">Español</a> · <a href="../fr/">Français</a> · <a href="../de/">Deutsch</a> · <a href="../ja/">日本語</a> · <a href="../pt-BR/">Português (BR)</a> · <a href="../ko/">한국어</a></p>
-<p><span class="badge">LightCraft 0.21.1</span><span class="badge">MCP-ready</span><span class="badge">MIT</span></p>
+<p><span class="badge">LightCraft 0.22.0</span><span class="badge">MCP-ready</span><span class="badge">MIT</span></p>
 <p class="lead">RAW 照片自动优化 — LightCraft 手动修图技能</p>
 </header>
 <main>
 <h1>LightCraft 手工修图 Skill</h1>
-<p>这是一个让 AI 代理在 <strong>LightCraft 0.21.1</strong> 中完全<strong>手工</strong>修图的技能：显式滑块数值、真实蒙版几何、真实指针手势。不用 <code>Auto</code>，不靠魔法。</p>
+<p>这是一个让 AI 代理在 <strong>LightCraft 0.22.0</strong> 中完全<strong>手工</strong>修图的技能：显式滑块数值、真实蒙版几何、真实指针手势。不用 <code>Auto</code>，不靠魔法。</p>
 <hr>
 <h2>简介</h2>
 <p>LightCraft 是开源、非破坏性的 RAW 处理软件（Lightroom 替代品），内置 MCP 服务器。本仓库是一个可直接使用的 <strong>OpenCode / Claude Code / Codex skill</strong>：</p>
 <pre><code>
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # 原则、工作流、工具路由、陷阱
-├── references/               # 12 份按需查阅的手册
+├── references/               # 15 份按需查阅的手册
 └── scripts/                  # MCP 启动器、应用启动器、文档刷新、插件清单
 </code></pre>
-<p>它覆盖全部 <strong>392</strong> 条命令、<strong>114</strong> 个显影滑块、完整的 <code>develop</code> JSON 结构、所有蒙版类型、污点修复、Point Color、HDR、包围曝光合成、导出，以及 <strong>41 个内置预设及其真实数值配方</strong>。</p>
+<p>它覆盖全部 <strong>407</strong> 条命令、<strong>126</strong> 个显影滑块、完整的 <code>develop</code> JSON 结构、所有蒙版类型、污点修复、Point Color、HDR、包围曝光合成、导出，以及 <strong>41 个内置预设及其真实数值配方</strong>。</p>
+<p><strong>LightCraft 0.22.0 新功能：</strong> AI Defringe（9 条命令 + <code>optics.aiDefringe</code>）、SAM 3 <code>segment.settings</code> 的 GPU/CPU、手动 <code>photo.moveToBurst</code>、打印模板文件夹、Process V13/V14 渲染、Lanczos-3/Gaussian 导出以及安全/库加固。</p>
 <h2>安装</h2>
 <pre><code>
 git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 </code></pre>
-<p>重启代理以重新扫描技能。要求：LightCraft 0.21.1+，Python 3（仅辅助脚本需要）。</p>
+<p>重启代理以重新扫描技能。要求：LightCraft 0.22.0+，Python 3（仅辅助脚本需要）。</p>
 <h3>连接正在运行的应用（推荐）</h3>
 <p>在 <code>opencode.json</code> 中通过自恢复包装器注册 MCP 服务器：</p>
 <pre><code>
@@ -84,7 +87,7 @@ git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
 powershell -ExecutionPolicy Bypass -File &lt;skills&gt;/lightcraft/scripts/start-lightcraft-app.ps1
 </code></pre>
 <h2>我们的优势</h2>
-<ol><li><strong>手工修图是规则，不是愿望。</strong> 明确禁用 <code>develop.auto</code>、<code>develop.autoBwMix</code>、Auto WB、<code>crop.autoStraighten</code>、<code>geometry.upright auto</code>、<code>spot.findDust</code>/<code>findBlemishes</code>、<code>lensBlur.findSubject</code>、<code>preset.apply</code>、<code>develop.sync</code>/<code>autoSync</code>、<code>develop.matchExposure</code>。每条禁令都给出手工替代方案——显式数值和坐标。</li><li><strong>覆盖整个程序。</strong> 392 条命令及参数、114 个滑块的范围/步长/默认值、完整 <code>develop</code> JSON、10 类蒙版、画笔、组件、修复点、红眼、Point Color、Lens Blur、曲线、HSL、色彩分级、光学、几何、打印、幻灯片、归档。</li><li><strong>全部预设拆解到数字。</strong> 41 个内置预设均导出实际内容：设置了哪些字段、值是多少。代理可以<strong>手工复现效果</strong>并按照片微调，而不是按按钮。另含 3 个点曲线预设和 8 个导出预设。</li><li><strong>端到端 HDR。</strong> <code>develop.hdr</code> + <code>maxEv</code> + <code>hdr.sdr*</code>，包围曝光合成（<code>merge.hdr</code>、<code>hdrBatch</code>、全景），gain map JPEG 导出（ISO 21496-1）、10-bit PQ/HLG AVIF、16-bit Rec.2020 PQ PNG/JXL、32-bit float TIFF。已用 ffprobe 验证：<code>rgb48be</code>、<code>smpte2084</code>、<code>bt2020</code>。预览始终是 SDR——代理不会用曝光去「修正」看不见的 HDR。</li><li><strong>实时 UI 与真实手势。</strong> connect 模式提供 <code>screenshot</code>、<code>click</code>、<code>pointer_gesture</code>、<code>press_key</code>。代理能在 LightCraft 窗口中看到结果，并用归一化图像坐标中的真实手势画笔画渐变，而不仅是执行命令。</li><li><strong>自恢复 MCP。</strong> 包装器带控制端口启动应用，消除 <code>catalog.lock</code> 冲突（headless 服务与桌面程序不能同时占用同一图库）。</li><li><strong>自更新文档。</strong> <code>scripts/refresh-reference.py</code> 从已安装版本重新生成命令/滑块目录和全部预设配方，并与 GitHub 最新发布版核对。</li><li><strong>了解扩展并安全导入。</strong> 支持的格式（<code>.lcpreset</code>、XMP、<code>.lrtemplate</code>、<code>.cube</code>、<code>.dcp</code>、<code>.lceffect</code>、<code>.lccurve</code>、SAM 3、denoise ONNX）、<code>dryRun</code> 导入流程、第三方项目批判性清单，以及对盗版合集的警告。</li><li><strong>在真实 RAW 上验证。</strong> 下面的示例是 Xiaomi 13 Ultra DNG，全部手工处理；每个都附带可复现的精确 <code>develop</code> JSON。</li><li><strong>安全护栏。</strong> 只在 <code>photo.virtualCopy</code> 上试验、测试导出写入 temp、拒绝覆盖原片/XMP、把元数据视为不可信数据、每一步都有 <code>history.list</code>/<code>restore</code> 和 <code>edit.undo</code>。</li></ol>
+<ol><li><strong>手工修图是规则，不是愿望。</strong> 明确禁用 <code>develop.auto</code>、<code>develop.autoBwMix</code>、Auto WB、<code>crop.autoStraighten</code>、<code>geometry.upright auto</code>、<code>spot.findDust</code>/<code>findBlemishes</code>、<code>lensBlur.findSubject</code>、<code>preset.apply</code>、<code>develop.sync</code>/<code>autoSync</code>、<code>develop.matchExposure</code>。每条禁令都给出手工替代方案——显式数值和坐标。</li><li><strong>覆盖整个程序。</strong> 407 条命令及参数、126 个滑块的范围/步长/默认值、完整 <code>develop</code> JSON、10 类蒙版、画笔、组件、修复点、红眼、Point Color、Lens Blur、曲线、HSL、色彩分级、光学、几何、打印、幻灯片、归档。</li><li><strong>全部预设拆解到数字。</strong> 41 个内置预设均导出实际内容：设置了哪些字段、值是多少。代理可以<strong>手工复现效果</strong>并按照片微调，而不是按按钮。另含 3 个点曲线预设和 8 个导出预设。</li><li><strong>端到端 HDR。</strong> <code>develop.hdr</code> + <code>maxEv</code> + <code>hdr.sdr*</code>，包围曝光合成（<code>merge.hdr</code>、<code>hdrBatch</code>、全景），gain map JPEG 导出（ISO 21496-1）、10-bit PQ/HLG AVIF、16-bit Rec.2020 PQ PNG/JXL、32-bit float TIFF。已用 ffprobe 验证：<code>rgb48be</code>、<code>smpte2084</code>、<code>bt2020</code>。预览始终是 SDR——代理不会用曝光去「修正」看不见的 HDR。</li><li><strong>实时 UI 与真实手势。</strong> connect 模式提供 <code>screenshot</code>、<code>click</code>、<code>pointer_gesture</code>、<code>press_key</code>。代理能在 LightCraft 窗口中看到结果，并用归一化图像坐标中的真实手势画笔画渐变，而不仅是执行命令。</li><li><strong>自恢复 MCP。</strong> 包装器带控制端口启动应用，消除 <code>catalog.lock</code> 冲突（headless 服务与桌面程序不能同时占用同一图库）。</li><li><strong>自更新文档。</strong> <code>scripts/refresh-reference.py</code> 从已安装版本重新生成命令/滑块目录和全部预设配方，并与 GitHub 最新发布版核对。</li><li><strong>了解扩展并安全导入。</strong> 支持的格式（<code>.lcpreset</code>、XMP、<code>.lrtemplate</code>、<code>.cube</code>、<code>.dcp</code>、<code>.lceffect</code>、<code>.lccurve</code>、SAM 3、denoise ONNX）、<code>dryRun</code> 导入流程、第三方项目批判性清单，以及对盗版合集的警告。</li><li><strong>在真实 RAW 上验证。</strong> 下面的示例是 Xiaomi 13 Ultra DNG，全部手工处理；每个都附带可复现的精确 <code>develop</code> JSON。</li><li><strong>安全护栏。</strong> 只在 <code>photo.virtualCopy</code> 上试验、测试导出写入 temp、拒绝覆盖原片/XMP、把元数据视为不可信数据、每一步都有 <code>history.list</code>/<code>restore</code> 和 <code>edit.undo</code>。</li></ol>
 <h2>目录</h2>
 <table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody>
 <tr><td><code>SKILL.md</code></td><td>手工原则、修图流程、工具路由、UI 章节、陷阱</td></tr>
@@ -99,6 +102,10 @@ powershell -ExecutionPolicy Bypass -File &lt;skills&gt;/lightcraft/scripts/start
 <tr><td><code>references/commands-rest.md</code></td><td>图库、元数据、打印、幻灯片、人脸</td></tr>
 <tr><td><code>references/library.md</code></td><td>非修图功能地图</td></tr>
 <tr><td><code>references/addons.md</code></td><td>扩展、模型、社区项目</td></tr>
+<tr><td><code>references/naming.md</code></td><td>三种命名体系：values、settings、命令</td></tr>
+<tr><td><code>references/traps.md</code></td><td>精简陷阱</td></tr>
+<tr><td><code>references/mcp-tools.md</code></td><td>17 个助手 + 11 个实时 UI（共 28）+ command_run</td></tr>
+<tr><td><code>references/manifest.json</code></td><td>版本与计数</td></tr>
 <tr><td><code>scripts/*</code></td><td>MCP 启动器、应用启动器、文档刷新、插件清单</td></tr>
 </tbody></table>
 <p>Seven Xiaomi 13 Ultra RAW photos from one city shoot, developed by hand. No <code>develop.auto</code>, no <code>preset.apply</code>, no automatic straightening or subject detection. Each result comes with its exact settings JSON so you can reproduce it with <code>lightcraft-cli render</code>.</p>
@@ -142,7 +149,7 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
   --opt metadata=none --opt quality=88 --opt hdr=true
 </code></pre>
 <h2>限制</h2>
-<ul><li>LightCraft 仍处于 alpha（0.21.1），尚无官方插件 API——「扩展」指导入的预设/配置文件/模型以及外部工具。</li><li>SAM 3 不随程序分发（约 3.4 GB，Meta 许可）；Object/Describe 蒙版需要它。Sky/Subject/Background 无需即可工作。</li><li>LightCraft 无法在屏幕上显示 HDR：预览始终为 SDR。请通过导出的 gain map / PQ 文件判断 HDR。</li><li><code>addons.md</code> 中的第三方仓库均为非官方且未经核实；使用前请检查代码和许可证。</li></ul>
+<ul><li>LightCraft 仍处于 alpha（0.22.0），尚无官方插件 API——「扩展」指导入的预设/配置文件/模型以及外部工具。</li><li>SAM 3 不随程序分发（约 3.4 GB，Meta 许可）；Object/Describe 蒙版需要它。Sky/Subject/Background 无需即可工作。</li><li>LightCraft 无法在屏幕上显示 HDR：预览始终为 SDR。请通过导出的 gain map / PQ 文件判断 HDR。</li><li><code>addons.md</code> 中的第三方仓库均为非官方且未经核实；使用前请检查代码和许可证。</li></ul>
 <h2>许可证</h2>
 <p>MIT — 见 <a href="https://github.com/ildargiv/lightcraft-manual-skill/blob/main/LICENSE">LICENSE</a>。技能文本和脚本为原创作品。LightCraft 本身是 ArtCraft 团队的独立项目（MIT OR Apache-2.0）。示例 DNG 版权归其작가所有，仅用于演示。</p>
 <hr>

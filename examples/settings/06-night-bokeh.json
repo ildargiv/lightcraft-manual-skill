@@ -38,6 +38,5 @@
     "nr_color": 30,
     "sharpen_amount": 30,
     "sharpen_masking": 60
-  },
-  "_comment": "Night road and bokeh — manual grade, no develop.auto / preset.apply."
+  }
 }

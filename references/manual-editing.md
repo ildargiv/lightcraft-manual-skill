@@ -11,8 +11,8 @@
  "light":{"exposure":0.0,"contrast":10,"highlights":-35,"shadows":25,"whites":8,"blacks":-10},
  "effects":{"texture":6,"clarity":6,"dehaze":0},
  "color":{"vibrance":12,"saturation":0},
- "detail":{"sharpenAmount":40,"sharpenRadius":1.0,"sharpenDetail":25,
-           "sharpenMasking":40,"nrColor":20,"nrLuminance":0},
+ "detail":{"sharpen_amount":40,"sharpen_radius":1.0,"sharpen_detail":25,
+           "sharpen_masking":40,"nr_color":20,"nr_luminance":0},
  "optics":{"lens_profile":true,"profile_distortion":100,"profile_vignetting":100,
            "remove_ca":true}}
 ```
@@ -104,7 +104,7 @@ curve.master [[0,0],[0.25,0.18],[0.5,0.5],[0.75,0.82],[1,1]]
 grading.highlights {hue:40, sat:10}, grading.shadows {hue:285, sat:12} — селен/сепия
 grain.amount 12…20, grain.size 25, grain.roughness 50  // процесс V7, зерно «плёночное»
 ```
-`process` < 7 даёт старое зерно; менять tylko по просьбе.
+`process` < 7 даёт старое зерно; менять только по просьбе.
 
 ## 8. Еда / предметка
 
@@ -164,6 +164,29 @@ vibrance +8, clarity +5…+10, dehaze +5
 
 Затем доводим руками под кадр: тёплые блики и холодные тени уже заданы, осталось свет.
 
+## 13. AI Defringe — только по явной просьбе
+
+Это **автоматика**, поэтому по умолчанию её не включаем. Ручной путь для хроматической
+каймы:
+```
+optics.remove_ca true (settings) | optics.caRed −20…−50, optics.caBlue −20…−50
+optics.defringePurple 5…12 (hueLo 30, hueHi 70) | optics.defringeGreen 5…12 (hueLo 40, hueHi 60)
+```
+Смотреть края: ветки/блики/контровой свет; сильная кайма — сначала профиль объектива,
+потом CA/defringe, а не AI.
+
+Если пользователь **явно** просит AI Defringe:
+1. `aiDefringe.models.inspect {path}` — contract/лицензия/SHA-256, файл не запускается.
+2. `aiDefringe.models.install {path, model, acknowledged:true}` — проверка SHA-256, один
+   тестовый запуск, модель заменяется.
+3. `aiDefringe.toggle {id, enabled:true}` — Amount 100 при первом включении (для одного фото,
+   не выделения).
+4. `aiDefringe.make {id}` — дождаться результата; `aiDefringe.status` — model/state.
+5. `aiDefringe.clear` — удалить кэш коррекций; `aiDefringe.models.remove` — удалить модель.
+
+Без модели `aiDefringe.toggle` вернёт ошибку «needs a model». `optics.aiDefringe` есть в
+`controls`, но `develop.get` в 0.22.0 demo его не показывает — проверять `aiDefringe.status`.
+
 ## Как проверять себя
 
 - Есть ли детали в самых светлых и тёмных областях? `highlights`/`shadows` в минус/плюс.
@@ -178,6 +201,6 @@ vibrance +8, clarity +5…+10, dehaze +5
 - `contrast` раньше экспозиции — чёрные провалы.
 - `clarity` +25 на портрете — «грязная» кожа.
 - `sharpenAmount` 100 и `sharpenMasking` 0 — ореолы на ветках.
-- `highlights` −100 + `shadows` +100 — PLAСТИК, особенно на JPEG.
+- `highlights` −100 + `shadows` +100 — ПЛАСТИК, особенно на JPEG.
 - Правка до профиля объектива — маски уедут после коррекции дисторсии (у масок
   `on_photo:true`, но экстремальная дисторсия всё равно сдвигает визуальный край).

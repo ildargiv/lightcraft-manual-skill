@@ -1,12 +1,12 @@
 # Пресеты LightCraft: что внутри каждого
 
-Сгенерировано через `preset.export` из установленной версии LightCraft.
-Ключи — пути в `develop` JSON, значения — те же числа, что у слайдеров.
+Сгенерировано через `preset.export`, `curve.presets`, `export.presets` из установленной версии LightCraft.
+Ключи — пути в `develop` JSON (`snake_case`), значения — те же числа, что у слайдеров.
 
 ## Как этим пользоваться агенту
 
 - Пресет — это **рецепт**, а не кнопка. По умолчанию агент ставит те же числа руками
-  (`set_develop`), чтобы контролировать каждый шаг.
+  (`set_develop {values|settings}`), чтобы контролировать каждый шаг. Именование — `references/naming.md`.
 - `preset.apply {id, amount}` — только по явной просьбе, и затем довести руками.
 - Свои пресеты: `preset.create`, `preset.update`, `preset.saveRecipe`.
 
@@ -459,9 +459,9 @@
 
 | name | master |
 |---|---|
-| Linear | [] (тождественная) |
-| Medium Contrast | [[0,0],[0.25,0.2],[0.5,0.5],[0.75,0.8],[1,1]] |
-| Strong Contrast | [[0,0],[0.25,0.14],[0.5,0.5],[0.75,0.86],[1,1]] |
+| Linear | [] |
+| Medium Contrast | [[0.0,0.0],[0.25,0.2],[0.5,0.5],[0.75,0.8],[1.0,1.0]] |
+| Strong Contrast | [[0.0,0.0],[0.25,0.14],[0.5,0.5],[0.75,0.86],[1.0,1.0]] |
 
 `curve.applyPreset {name}` или руками `develop.curve {channel, points}`.
 Параметрическая кривая (`curve.highlights/lights/darks/shadows`) — отдельно.
@@ -470,13 +470,13 @@
 
 | name | params |
 |---|---|
-| JPEG (Small) | `{"format":"jpeg","longEdge":2048,"quality":85,"colorSpace":"srgb"}` |
-| JPEG (Large) | `{"format":"jpeg","longEdge":0,"quality":92,"colorSpace":"srgb"}` |
+| JPEG (Small) | `{"colorSpace":"srgb","format":"jpeg","longEdge":2048,"quality":85}` |
+| JPEG (Large) | `{"colorSpace":"srgb","format":"jpeg","longEdge":0,"quality":92}` |
 | Original + Settings | `{"format":"original"}` |
 | DNG | `{"format":"dng"}` |
-| Instagram Feed | `{"format":"jpeg","longEdge":1080,"quality":85,"colorSpace":"srgb","sharpen":"screen"}` |
-| Instagram Story / Reel | `{"format":"jpeg","longEdge":1920,"quality":85,"colorSpace":"srgb","sharpen":"screen"}` |
-| Web / Portfolio | `{"format":"jpeg","longEdge":2048,"quality":85,"colorSpace":"srgb","metadata":"copyright"}` |
-| Full Resolution Master | `{"format":"jpeg","longEdge":0,"quality":95,"colorSpace":"displayP3"}` |
+| Instagram Feed | `{"colorSpace":"srgb","format":"jpeg","longEdge":1080,"quality":85,"sharpen":"screen"}` |
+| Instagram Story / Reel | `{"colorSpace":"srgb","format":"jpeg","longEdge":1920,"quality":85,"sharpen":"screen"}` |
+| Web / Portfolio | `{"colorSpace":"srgb","format":"jpeg","longEdge":2048,"metadata":"copyright","quality":85}` |
+| Full Resolution Master | `{"colorSpace":"displayP3","format":"jpeg","longEdge":0,"quality":95}` |
 
 `export {preset: "Instagram Feed", ...}` — поля можно переопределить.

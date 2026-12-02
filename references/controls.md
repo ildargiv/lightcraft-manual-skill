@@ -1,6 +1,6 @@
 # Слайдеры Develop: id, диапазон, шаг, значение по умолчанию
 
-Источник: `lightcraft-cli controls --json` (0.21.1) и `list_controls`.
+Источник: `lightcraft-cli controls --json` (0.22.0) и `list_controls`.
 Ставить значения: `set_develop {values: {"light.exposure": 0.4}}`.
 
 ## bwMix
@@ -173,6 +173,7 @@
 
 | id | label | min | max | default | step |
 |---|---|---|---|---|---|
+| `optics.aiDefringe` | Amount | 0.0 | 100.0 | 0.0 | 1.0 |
 | `optics.caBlue` | Blue/Yellow Fringe | -100.0 | 100.0 | 0.0 | 1.0 |
 | `optics.caRed` | Red/Cyan Fringe | -100.0 | 100.0 | 0.0 | 1.0 |
 | `optics.defringeGreen` | Green Amount | 0.0 | 20.0 | 0.0 | 1.0 |

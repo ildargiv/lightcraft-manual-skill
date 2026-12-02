@@ -1,0 +1,45 @@
+# Normalize text to LF in repo; working tree can be CRLF on Windows but index/commits are LF.
+* text=auto eol=lf
+
+# Markdown
+*.md text eol=lf diff=markdown
+*.markdown text eol=lf
+
+# Source
+*.py text eol=lf
+*.ps1 text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.html text eol=lf
+*.xml text eol=lf
+*.txt text eol=lf
+
+# Generated LightCraft references are UTF-8 LF
+references/*.md text eol=lf
+references/manifest.json text eol=lf
+
+# Binary
+*.dng binary
+*.DNG binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary
+*.jxl binary
+*.tif binary
+*.tiff binary
+*.psd binary
+*.zip binary
+*.lcpreset text eol=lf
+*.lceffect text eol=lf
+*.lccurve text eol=lf
+*.cube text eol=lf
+*.dcp binary
+*.xmp text eol=lf
+*.lrtemplate text eol=lf
+*.lcat binary
+*.onnx binary
+*.dtmodel binary

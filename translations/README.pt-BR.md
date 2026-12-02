@@ -1,6 +1,6 @@
 # LightCraft Manual Editing Skill
 
-> Uma skill que ensina um agente de IA a editar fotos no **LightCraft 0.21.1** inteiramente **à mão**: valores explícitos dos controles, geometria real de máscaras e gestos reais do ponteiro. Nada de `Auto`, nada de mágica.
+> Uma skill que ensina um agente de IA a editar fotos no **LightCraft 0.22.0** inteiramente **à mão**: valores explícitos dos controles, geometria real de máscaras e gestos reais do ponteiro. Nada de `Auto`, nada de mágica.
 
 Idiomas: [English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · **Português (BR)** · [한국어](README.ko.md)
 
@@ -13,11 +13,13 @@ LightCraft é um revelador RAW de código aberto e não destrutivo (alternativa 
 ```
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # doutrina, fluxo de trabalho, rotas de ferramentas, armadilhas
-├── references/               # 12 manuais sob demanda
+├── references/               # 15 manuais sob demanda
 └── scripts/                  # iniciador MCP, iniciador do app, atualização, inventário de complementos
 ```
 
-Cobre os **392** comandos, os **114** controles de revelação, o esquema completo de `develop`, todas as famílias de máscaras, remoção de pontos, Point Color, HDR, fusão de exposições, exportação e os **41 presets internos com suas receitas numéricas reais**.
+Cobre os **407** comandos, os **126** controles de revelação, o esquema completo de `develop`, todas as famílias de máscaras, remoção de pontos, Point Color, HDR, fusão de exposições, exportação e os **41 presets internos com suas receitas numéricas reais**.
+
+**Novo no 0.22.0:** AI Defringe (9 comandos + `optics.aiDefringe`), SAM 3 `segment.settings` GPU/CPU, `photo.moveToBurst` manual, pastas de modelos de impressão, renderização Process V13/V14, exportação Lanczos-3/Gaussian e reforço de segurança/biblioteca.
 
 ## Instalação
 
@@ -26,7 +28,7 @@ git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 ```
 
-Reinicie o agente para que ele reescaneie as skills. Requisitos: LightCraft 0.21.1+ e Python 3 (apenas para os scripts auxiliares).
+Reinicie o agente para que ele reescaneie as skills. Requisitos: LightCraft 0.22.0+ e Python 3 (apenas para os scripts auxiliares).
 
 ### Conexão com o aplicativo em execução (recomendado)
 
@@ -51,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 ## Nossas vantagens
 
 1. **Editar à mão é regra, não desejo.** Proíbe explicitamente `develop.auto`, `develop.autoBwMix`, Auto WB, `crop.autoStraighten`, `geometry.upright auto`, `spot.findDust`/`findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `develop.sync`/`autoSync` e `develop.matchExposure`. Cada proibição vem com a substituição manual — números e coordenadas explícitos.
-2. **Cobertura total do aplicativo.** 392 comandos com parâmetros, 114 controles com faixas/passos/padrões, esquema completo de `develop`, os 10 tipos de máscara, pincéis, componentes, pontos, olhos vermelhos, Point Color, Lens Blur, curvas, HSL, correção de cor, óptica, geometria, impressão, slideshow e arquivo.
+2. **Cobertura total do aplicativo.** 407 comandos com parâmetros, 126 controles com faixas/passos/padrões, esquema completo de `develop`, os 10 tipos de máscara, pincéis, componentes, pontos, olhos vermelhos, Point Color, Lens Blur, curvas, HSL, correção de cor, óptica, geometria, impressão, slideshow e arquivo.
 3. **Todos os presets decompostos em números.** Para cada um dos 41 presets internos, o conteúdo real é exportado: quais campos ele define e com quais valores. O agente pode **reproduzir o look à mão** e adaptá-lo à foto em vez de apertar um botão. Inclui ainda 3 presets de curva de pontos e 8 de exportação.
 4. **HDR de ponta a ponta.** `develop.hdr` + `maxEv` + `hdr.sdr*`, fusão de exposições (`merge.hdr`, `hdrBatch`, panorama), exportação JPEG com gain map (ISO 21496-1), AVIF PQ/HLG de 10 bits, PNG/JXL Rec.2020 PQ de 16 bits e TIFF float de 32 bits. Verificado com ffprobe: `rgb48be`, `smpte2084`, `bt2020`. As prévias são sempre SDR — o agente não “corrige” com exposição um HDR que não vê.
 5. **Interface ao vivo e gestos reais.** O modo connect fornece `screenshot`, `click`, `pointer_gesture` e `press_key`. O agente vê o resultado na janela do LightCraft e pode desenhar pinceladas ou gradientes com um gesto real em coordenadas de imagem normalizadas, não apenas por comandos.
@@ -77,6 +79,10 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 | `references/commands-rest.md` | Biblioteca, metadados, impressão, slideshow, rostos |
 | `references/library.md` | Mapa de recursos que não são de edição |
 | `references/addons.md` | Complementos, modelos e projetos da comunidade |
+| `references/naming.md` | Três sistemas de nomes: values, settings, comandos |
+| `references/traps.md` | Armadilhas compactas |
+| `references/mcp-tools.md` | 17 helpers + 11 UI ao vivo (28 total) + command_run |
+| `references/manifest.json` | Versão e contagens |
 | `scripts/*` | Iniciador MCP, iniciador do app, atualização, inventário |
 
 Seven Xiaomi 13 Ultra RAW photos from one city shoot, developed by hand. No `develop.auto`,
@@ -156,7 +162,7 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
 
 ## Limitações
 
-- O LightCraft está em alpha (0.21.1) e ainda não tem API oficial de plugins — “complementos” são presets/perfis/modelos importados e utilitários externos.
+- O LightCraft está em alpha (0.22.0) e ainda não tem API oficial de plugins — “complementos” são presets/perfis/modelos importados e utilitários externos.
 - O SAM 3 não acompanha o programa (≈3,4 GB, licença Meta); máscaras Object/Describe precisam dele. Sky/Subject/Background funcionam sem ele.
 - O LightCraft não consegue exibir HDR na tela: as prévias são sempre SDR. Avalie o HDR pelo gain map / arquivo PQ exportado.
 - Os repositórios de terceiros em `addons.md` são não oficiais e não verificados; examine o código e as licenças antes de usar.

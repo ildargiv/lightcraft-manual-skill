@@ -1,9 +1,10 @@
 # LightCraft Manual Editing Skill
 
-> An AI agent skill for **automatic photo improvement of RAW files** in **LightCraft 0.21.1**. The agent enhances photos by setting every slider explicitly — real mask geometry, real pointer gestures, no one-click `Auto` button. Non-destructive RAW editing, HDR, masks, presets and export, end to end.
+> A drop-in AI-agent skill for **manual RAW photo editing** in **LightCraft 0.22.0**, exposed through the built-in **MCP server**. The agent sets every slider explicitly — real mask geometry, real pointer gestures, no one-click `Auto` button. Non-destructive RAW editing, AI Defringe, SAM 3, HDR, masks, presets, print templates and export, end to end.
 
 🌐 **Live site:** https://ildargiv.github.io/lightcraft-manual-skill/  
-📄 Translations: [Русский](translations/README.ru.md) · [简体中文](translations/README.zh-CN.md) · [Español](translations/README.es.md) · [Français](translations/README.fr.md) · [Deutsch](translations/README.de.md) · [日本語](translations/README.ja.md) · [Português (BR)](translations/README.pt-BR.md) · [한국어](translations/README.ko.md)
+📄 Translations: [Русский](translations/README.ru.md) · [简体中文](translations/README.zh-CN.md) · [Español](translations/README.es.md) · [Français](translations/README.fr.md) · [Deutsch](translations/README.de.md) · [日本語](translations/README.ja.md) · [Português (BR)](translations/README.pt-BR.md) · [한국어](translations/README.ko.md)  
+🤖 **AI-agent / search summary:** [llms.txt](llms.txt) — quick facts, install notes and canonical links for agents and search engines.
 
 Languages: **English** · [Русский](translations/README.ru.md) · [简体中文](translations/README.zh-CN.md) · [Español](translations/README.es.md) · [Français](translations/README.fr.md) · [Deutsch](translations/README.de.md) · [日本語](translations/README.ja.md) · [Português (BR)](translations/README.pt-BR.md) · [한국어](translations/README.ko.md)
 
@@ -16,20 +17,33 @@ LightCraft is an open-source, non-destructive RAW developer (a Lightroom alterna
 ```
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # doctrine, workflow, tool routing, traps
-├── references/               # 12 on-demand manuals (see below)
+├── references/               # 15 on-demand manuals (see below)
 └── scripts/                  # MCP launcher, app launcher, reference refresher, addon inventory
 ```
 
-It covers all **392** LightCraft commands, **114** develop sliders, the complete `develop` JSON schema, every mask family, spot removal, Point Color, HDR, bracket merging, export, and the **41 built-in presets together with their actual numeric recipes**.
+It covers all **407** LightCraft commands, **126** develop sliders, the complete `develop` JSON schema, every mask family, spot removal, Point Color, HDR, bracket merging, export, and the **41 built-in presets together with their actual numeric recipes**.
 
 ## Install
 
+Drop-in skill for **OpenCode / Claude Code / Codex**. Requirements: LightCraft 0.22.0+, Python 3 (only for helper scripts).
+
+**OpenCode** (`~/.config/opencode/skills/lightcraft`, `opencode.json` MCP `python(.exe) .../mcp-connect.py`):
 ```bash
 git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 ```
+**Claude Code** (`~/.claude/skills/lightcraft`, `claude mcp add ...`, `.mcp.json`; verify current schema):
+```bash
+git clone https://github.com/ildargiv/lightcraft-manual-skill.git ~/.claude/skills/lightcraft
+```
+**Codex** (`~/.codex/skills/lightcraft`, `config.toml` MCP; verify current schema):
+```bash
+git clone https://github.com/ildargiv/lightcraft-manual-skill.git ~/.codex/skills/lightcraft
+```
 
-Restart your agent so it rescans skills. Requirements: LightCraft 0.21.1+, Python 3 (only for the helper scripts).
+Restart your agent so it rescans skills. `SKILL.md` (canonical, RU) + `SKILL.en.md`; `name: lightcraft`; **bilingual `description`**. `PYTHONUTF8=1`. Windows uses `python.exe`; Unix `python3`. `references/mcp-tools.md`. `scripts/validate-docs.py`, `scripts/verify-examples.py`, `scripts/refresh-reference.py`.
+
+> **Verify harness-specific paths/MCP syntax against current OpenCode/Claude Code/Codex docs.** This repo documents the OpenCode path concretely; Claude/Codex snippets are equivalents, not copied schemas.
 
 ### Live app connection (recommended)
 
@@ -38,7 +52,7 @@ The MCP server is registered in `opencode.json` through a self-healing wrapper:
 ```json
 "lightcraft": {
   "type": "local",
-  "command": ["python", "<skills>/lightcraft/scripts/mcp-connect.py"],
+  "command": ["python.exe", "<skills>/lightcraft/scripts/mcp-connect.py"] /* Windows; Unix: ["python3", ".../mcp-connect.py"] */,
   "enabled": true
 }
 ```
@@ -53,9 +67,9 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 
 ## Our advantages
 
-1. **Manual editing is a rule, not a wish.** Explicitly forbids `develop.auto`, `develop.autoBwMix`, Auto WB, `crop.autoStraighten`, `geometry.upright auto`, `spot.findDust` / `findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `develop.sync` / `autoSync`, `develop.matchExposure`. Every prohibition comes with a manual replacement — explicit numbers and coordinates.
+1. **Manual editing is a rule, not a wish.** Explicitly forbids `develop.auto`, `develop.autoBwMix`, Auto WB, `crop.autoStraighten`, `geometry.upright auto`, `spot.findDust` / `findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `aiDefringe.*` (unless explicit), `develop.sync` / `autoSync`, `develop.matchExposure`. Every prohibition comes with a manual replacement — explicit numbers and coordinates.
 
-2. **Full coverage of the application.** 392 commands with parameter docs, 114 sliders with ranges/steps/defaults, the complete `develop` JSON schema, all 10 mask families, brushes, components, spots, red eye, Point Color, Lens Blur, curves, HSL, colour grading, optics, geometry, print, slideshow, archive.
+2. **Full coverage of the application.** 407 commands with parameter docs, 126 sliders with ranges/steps/defaults, the complete `develop` JSON schema, all 10 mask families, brushes, components, spots, red eye, Point Color, Lens Blur, curves, HSL, colour grading, optics, geometry, print, slideshow, archive.
 
 3. **Every preset decompiled to numbers.** For each of the 41 built-in presets the actual content is exported: which fields it sets and to what values. The agent can **reproduce the look by hand** and tune it for the frame instead of pressing a button. Plus 3 point-curve and 8 export presets.
 
@@ -73,6 +87,16 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 
 10. **Guardrails.** Experiments on `photo.virtualCopy` only, test exports to temp, refusal to overwrite originals/XMP, untrusted metadata handling, `history.list` / `restore` and `edit.undo` on every step.
 
+## New in LightCraft 0.22.0
+
+- **AI Defringe** — 9 `aiDefringe.*` commands + `optics.aiDefringe` slider (0..100). `.onnx` model is installed via `aiDefringe.models.inspect` / `install {path, model, acknowledged:true}`; enable per photo with `aiDefringe.toggle`, optionally wait with `aiDefringe.make`. Explicit request only; manual alternative is `optics.ca*` / `defringe*`.
+- **SAM 3** — `segment.settings {runOn:"auto"|"cpu"}`; GPU via wgpu; CPU inference ~3× faster in 0.22.0.
+- **Bursts** — `photo.moveToBurst` arranges Assisted Culling bursts by hand.
+- **Print templates** — `print.template.folder.create/delete/rename`, `print.template.move`.
+- **Rendering** — Process V13/V14 changes (Shadows / negative Texture / Global wheel closer to Lightroom; Heal pinned to spot edge; V9 warm-green WB fallback; full-size RAW demosaic on white-balanced mosaic). Existing edits may render differently.
+- **Export** — Lanczos-3 downscale, Gaussian luma unsharp mask, HDR PNG via shared encoder, gain map via `craft-gainmap`, shutter precision preserved.
+- **Security and library** — bounded token/XMP expansion, safer sidecar reads, brush dab budget, duplicate `.lrcat` rejection, catalog index checks, ~240 MB less per 1M photos.
+
 ## Contents
 
 | File | What's inside |
@@ -88,6 +112,10 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 | `references/commands-edit.md` | Editing commands with full parameter docs |
 | `references/commands-rest.md` | Library, metadata, print, slideshow, faces |
 | `references/library.md` | Non-editing capabilities map |
+| `references/naming.md` | `values` vs `settings` vs command names |
+| `references/traps.md` | compact traps |
+| `references/mcp-tools.md` | 17 headless helpers + 11 live UI (connect; 28 total) + `command_run` |
+| `references/manifest.json` | generated version/counts |
 | `references/addons.md` | Add-ons, models, community projects |
 | `scripts/*` | MCP launcher, app launcher, reference refresher, addon inventory |
 
@@ -168,19 +196,14 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
 
 ## Limitations
 
-- LightCraft is alpha (0.21.1); there is no official plug-in API yet — “add-ons” are imported presets/profiles/models plus external utilities.
-- SAM 3 is not bundled (≈3.4 GB, Meta licence); Object/Describe masks need it. Sky/Subject/Background work without.
+- LightCraft is alpha (0.22.0); there is no official plug-in API yet — “add-ons” are imported presets/profiles/models plus external utilities.
+- SAM 3 is not bundled (≈3.4 GB, Meta licence); Object/Describe masks need it. Sky/Subject/Background work without. `segment.settings {runOn:"auto"|"cpu"}` selects GPU/CPU.
+- AI Defringe needs an installed `.onnx` model (`aiDefringe.models.inspect` → `install`); no model is installed by default. `aiDefringe.toggle` fails until one is installed.
 - LightCraft cannot display HDR on screen: previews are SDR. Judge HDR by the exported gain map / PQ file.
 - Third-party repositories in `addons.md` are unofficial and unverified; review code and licences before use.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The skill text and scripts are original work. LightCraft itself is a separate project by the ArtCraft team (MIT OR Apache-2.0). Example DNGs remain the property of their author and are included for demonstration only.
-
-## Find this project
-
-automatic photo improvement · AI photo enhancer · RAW file editor · RAW photo editing software · HDR photo editing · Lightroom alternative for RAW files · non-destructive RAW workflow · MCP photo editing agent · photo retouching automation · Xiaomi 13 Ultra RAW · improve JPEG and RAW photos
-
----
+MIT — see [LICENSE](LICENSE). The skill text and scripts are original work. LightCraft itself is a separate project by the ArtCraft team (MIT OR Apache-2.0). Example photographs are **not** part of MIT and remain the property of their author; see [examples/LICENSE](examples/LICENSE). [NOTICE](NOTICE).
 
 Made for an agent that can press buttons but prefers to work by hand.

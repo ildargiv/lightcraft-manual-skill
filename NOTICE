@@ -1,0 +1,41 @@
+LightCraft Manual Editing Skill
+Copyright (c) 2026 Ildar Gaisin (ildargiv)
+MIT License (see LICENSE).
+
+This product includes third-party software / data; see references/addons.md.
+
+LightCraft
+----------
+LightCraft is a separate project by the ArtCraft team, licensed MIT OR Apache-2.0.
+Not part of this MIT-licensed skill. https://getartcraft.com/apps/lightcraft
+
+SAM 3
+-----
+AI mask model (object/prompt). ~3.4 GB. Meta SAM License (not LightCraft's, not MIT).
+Requires user `acknowledged:true`. https://... (see segment.model.status licenseUrl)
+
+lensfun lens database
+---------------------
+CC BY-SA 3.0. Downloaded by LightCraft (`lens.downloadDatabase`). ~1568 lenses.
+Pinned to a commit. `LIGHTCRAFT_LENSFUN_DIR` / `LIGHTCRAFT_LENSFUN_URL`.
+(Share-alike applies to the lens data, not to your photos.)
+
+Face models
+-----------
+YuNet (`yunet-2023mar`), sface-2021dec, auraface-v1. See `faces.models.*`. licences in `denoise/faces.models.list`.
+
+Denoise models
+--------------
+Optional `.onnx` + `denoise-model.json` / darktable `.dtmodel`. Model-specific licenses.
+`acknowledged:true`. Built-in denoiser works without.
+
+Example photographs
+-------------------
+examples/*/original.dng, before.jpg, after.jpg, after-hdr-gainmap.jpg.
+NOT part of MIT. Remain property of author. Included for demonstration.
+See examples/LICENSE. metadata stripped (no location) in shipped JPEGs.
+
+Community add-ons
+-----------------
+references/addons.md lists UNOFFICIAL unverified third-party projects. Review code + license
++ signatures; run on a COPY; not endorsed. Not bundled. Pirated bundles not supported.

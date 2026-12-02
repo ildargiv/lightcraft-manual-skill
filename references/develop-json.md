@@ -10,7 +10,7 @@
 
 | ключ | тип | смысл |
 |---|---|---|
-| `process` | int | версия рендеринга (V8 в 0.21.1). Старое значение = старый вид; `develop.updateProcess` меняет картинку — не трогать без просьбы |
+| `process` | int | версия рендеринга (V13/V14 в 0.22.0; старые фото могут сохранять старый процесс). Старое значение = старый вид; `develop.updateProcess` меняет картинку — не трогать без просьбы |
 | `version` | int | версия формата настроек (1) |
 | `treatment` | `"color" \| "bw"` | ч/б переключается `develop.treatment` или здесь |
 | `profile` | `{id, amount}` | профиль (id из `profiles.list`, amount 0..200) |
@@ -133,6 +133,9 @@ masking 0, `nr_color` 25); у остальных файлов нейтральн
 `ca_red`/`ca_blue` −100..100, `remove_ca` bool,
 `defringe_purple_amount`/`defringe_green_amount` 0..20,
 `defringe_*_hue_lo` 0..90, `defringe_*_hue_hi` 10..100.
+0.22.0: `optics.aiDefringe` (Amount 0..100) есть в `controls`, но `develop.get` в demo не
+показывает его; состояние AI Defringe проверять через `aiDefringe.status`, включать —
+`aiDefringe.toggle {id, enabled:true}` (только явная просьба).
 
 ## geometry / crop
 
@@ -188,10 +191,13 @@ masking 0, `nr_color` 25); у остальных файлов нейтральн
 {"light":{"exposure":0.4,"highlights":-45,"shadows":30,"contrast":12,"whites":8,"blacks":-10},
  "color":{"vibrance":15},
  "effects":{"texture":8,"clarity":8,"dehaze":5},
- "detail":{"sharpenAmount":40,"sharpenMasking":40,"nrColor":20,"nrLuminance":10},
+ "detail":{"sharpen_amount":40,"sharpen_masking":40,"nr_color":20,"nr_luminance":10},
  "grading":{"shadows":{"hue":210,"sat":10,"lum":-2},"highlights":{"hue":40,"sat":8,"lum":3},
             "balance":-5,"blending":55}}
 ```
 
-Ключи в JSON — `snake_case` (`sharpen_amount`), в `set_develop {values}` — id слайдеров
-(`detail.sharpenAmount`). Не смешивать: `values` — плоские id, `settings` — вложенный JSON.
+**Именование (3 системы, не смешивать; полная карта — `references/naming.md`):**
+1. `set_develop {values}` / `develop.set` — **плоские id слайдеров** из `references/controls.md`, `camelCase` внутри секции: `detail.sharpenAmount`, `detail.nrColor`, `hdr.maxEv`, `hdr.sdrHighlights`, `wb.temp`, `calibration.shadowsTint`, `mixer.orange.sat`, `crop.angle`.
+2. `set_develop {settings}` / `develop.merge` — **вложенный JSON `develop`, ключи `snake_case`**: `sharpen_amount`, `nr_color`, `nr_luminance`, `sharpen_masking`, `max_ev`, `sdr_highlights`, `shadows_tint`, `lens_profile`, `on_photo`, `source_offset`, `bw_mix`, `point_colors`, `red_eye`, `disabled_sections`. Массивы заменяются целиком; deep-merge. **Пример выше использует `snake_case`.**
+3. **Команды `develop.*`/`mask.*`/`spot.*`/`crop.*`/`merge.*`/`app.export`/UI — `camelCase` параметры команд**, отдельно от JSON-ключей: `maxEv`, `autoSettings`, `hdrTransfer`, `bitDepth`, `dngCompression`, `longEdge`, `dontEnlarge`, `autoMask`, `pupilSize`, `moveSource`, `sharpenAmount`, `addToPhotos`, `lensBlur`.
+- `values`-id (`detail.sharpenAmount`) ≠ `settings`-key (`detail.sharpen_amount`). `controls.md`/`controls --json` даёт **id слайдеров**, не JSON-ключи; `develop.get` показывает реальные ключи.

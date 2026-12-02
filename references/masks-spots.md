@@ -50,7 +50,7 @@
 | `prompt` | `text:"sky, trees"` | `{"kind":"prompt","text":"...","seg":...,"edge":0}` |
 
 **Linear**: эффект максимален в `start` и сходит на нет к `end`. `mask.add` для linear
-игнорирует `start/end` — задавать через `mask.update {id, shape:{...}}` (проверено на 0.21.1).
+игнорирует `start/end` — задавать через `mask.update {id, shape:{...}}` (проверено на 0.21.1/0.22.0).
 
 **Radial**: `rx/ry` — доли длинной стороны, `angle` — градусы, `feather` 0..100, `invert`.
 
@@ -65,12 +65,13 @@
 
 **Object / Prompt** — SAM 3 (`segment.model.status`; установка
 `segment.model.download {acknowledged:true}`, ~3.4 ГБ, лицензия Meta). Без модели вернут
-ошибку с инструкцией. Дополнительно:
+ошибку с инструкцией. `segment.settings {runOn:"auto"|"cpu"}` — GPU/CPU; `segment.model.status`
+показывает `backend`; CPU-инференс в 0.22.0 примерно в 3 раза быстрее. Дополнительно:
 - `mask.objectPoint {x,y,exclude?}` — добавить/исключить клик в Object-маску;
 - `mask.refineDetail {id, component?}` — повторный проход SAM 3 в увеличенном масштабе;
 - `edge` −100..100 — жёстче/мягче край (в JSON поля `edge`).
 
-`depthRange` есть в схеме, но карты глубины в 0.21.1 нет — на практике не использовать.
+`depthRange` есть в схеме, но карты глубины в 0.22.0 нет — на практике не использовать.
 `People` / `Landscape` — внутренние формы для масок по людям/классам сцены.
 
 ## Кисть

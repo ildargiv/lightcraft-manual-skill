@@ -1,14 +1,14 @@
 ---
 name: lightcraft
-description: Ручное редактирование фото в LightCraft через MCP — все слайдеры, кривые, HSL, цветокоррекция, маски, точки, HDR, склейка брекетов, пресеты, экспорт. Используй когда нужно отредактировать фото в LightCraft, разобрать/повторить пресет, сделать HDR, маску неба/объекта, убрать пятна, выровнять горизонт или выгрузить файл.
+description: Ручное редактирование фото в LightCraft через MCP — все слайдеры, кривые, HSL, цветокоррекция, маски, точки, HDR, склейка брекетов, пресеты, экспорт. Используй когда нужно отредактировать фото в LightCraft, разобрать/повторить пресет, сделать HDR, маску неба/объекта, убрать пятна, выровнять горизонт или выгрузить файл. | Manual photo editing in LightCraft via MCP — all sliders, curves, HSL, color grading, masks, spots, HDR, bracket merge, presets, export. Use when editing photos in LightCraft, dissecting/reproducing a preset, making HDR, sky/object mask, removing spots, straightening horizon, or exporting.
 ---
 
 # LightCraft — ручное редактирование через MCP
 
-LightCraft 0.21.1 (актуальная версия на 24.11.2026) — неразрушающий RAW-редактор.
+LightCraft 0.22.0 (актуальная версия на 30.11.2026; релиз 28.11.2026) — неразрушающий RAW-редактор.
 MCP-сервер в `opencode.json` запускается через обёртку
 `python.exe ...\skills\lightcraft\scripts\mcp-connect.py`, которая при необходимости поднимает
-приложение с `--control 7980`, а затем передаёт stdio в `lightcraft-cli mcp --compact --connect`.
+приложение с `--control 7980`, а затем передаёт stdio в `lightcraft-cli mcp --compact --connect 127.0.0.1:7980`.
 Режим — **connect**: агент управляет запущенным десктопным приложением, правки видны в окне
 сразу. Библиотеку держит приложение (`%USERPROFILE%\Pictures\LightCraft Library`), сервер не
 конкурирует за `catalog.lock`. Доступны инструменты живого UI.
@@ -36,6 +36,7 @@ powershell -ExecutionPolicy Bypass -File "~/.config/opencode/skills/lightcraft\s
 | `photo.analyze`, `pickBest`, `develop.autoSync` | ручной отбор и ручные правки |
 | `preset.apply` | числа из пресета руками (см. `references/presets.md`) |
 | `develop.matchExposure`, `develop.sync` | точечные значения на каждое фото |
+| `aiDefringe.toggle` / `aiDefringe.make` (AI Defringe) | ручные `optics.caRed/caBlue`, `optics.defringePurple/Green`, `optics.remove_ca` (settings) |
 
 Исключения — технические операции, а не творческие решения: `import`, `export`,
 `select_photos`, `photo.rate/flag/label`, метаданные, `edit.undo/redo`, `history.*`,
@@ -71,8 +72,8 @@ detail (NR/sharpen/denoise) → optics (профиль, дисторсия, ви
 
 ## Маршрутизация инструментов
 
-В `--compact` доступны 18 helper-инструментов; всё остальное — через `command_run`.
-Полный каталог: `command_list` (392 команды), живой параметр-док у каждой.
+В `--compact` доступны helper-инструменты (в headless `--demo` — **17**, в connect добавляются **11 live UI** — всего **28** в `tools/list`; точный список `name`/`arguments`/`returns` — `references/mcp-tools.md`; источник истины — `tools/list`); всё остальное — через `command_run`/`run_command`.
+Полный каталог: `command_list` / `list_commands` (**407 команд** в 0.22.0), живой параметр-док у каждой.
 
 | Задача | Инструмент |
 |---|---|
@@ -82,15 +83,32 @@ detail (NR/sharpen/denoise) → optics (профиль, дисторсия, ви
 | точки/red eye | `spot.add/update/delete`, `redeye.add/catchlight/delete` |
 | кривые точки | `develop.curve`, `curve.applyPreset` |
 | HSL по точке | `develop.targeted` (явный `delta`) или `mixer.*` |
-| геометрия | `crop.*`, `geometry.upright/guides`, `develop.set` |
+| геометрия | `crop {rect, angle}`, `crop.*`, `geometry.upright/guides`, `develop.set` |
 | HDR | `develop.hdr`, `hdr.*` слайдеры, `export {hdr:true}` |
 | брекеты/панорамы | `merge.hdr`, `merge.hdrBatch`, `merge.panorama`, `merge.hdrPanorama` |
 | профили | `profiles.list`, `develop.profile`, `profile.import` |
 | история | `edit.undo/redo`, `history.list/restore`, `version.*` |
 | пакетно | `command_batch`, `develop.quickAdjust`, `develop.copy/paste` |
+| пресет (только явная просьба) | `apply_preset {preset, amount}`, затем доводка числами |
+| AI Defringe (только явная просьба) | `aiDefringe.models.*`, `aiDefringe.toggle`, `aiDefringe.make`, `aiDefringe.status`; слайдер `optics.aiDefringe` |
+| SAM 3 / AI-маски | `segment.settings {runOn}`, `segment.prepare`, `segment.model.*` |
+| burst-группы | `photo.moveToBurst` |
+| шаблоны печати | `print.template.folder.create/delete/rename`, `print.template.move` |
+| команды/каталог | `command_list` / `list_commands`, `command_run` / `run_command` |
+| рендер | `render_preview` (SDR, активное фото) / `render_photo` (с path) |
 
 `set_develop` c `id` делает фото активным и меняет выделение. `get_develop`/`render_preview`
 выделение не меняют.
+
+## Новое в 0.22.0
+
+- **AI Defringe** — `aiDefringe.*` (9 команд) и слайдер `optics.aiDefringe` (Amount 0..100). Модель `.onnx` устанавливается через `aiDefringe.models.inspect` → `aiDefringe.models.install {path, model, acknowledged:true}`; затем `aiDefringe.toggle {id, enabled:true}` и, если нужен результат сразу, `aiDefringe.make {id}`. Это автоматика: включать только по явной просьбе; ручная альтернатива — `optics.caRed/caBlue`, `optics.defringePurple/Green`.
+- **SAM 3** — `segment.settings {runOn:"auto"|"cpu"}` выбирает GPU/CPU; `segment.model.status` показывает `backend`; CPU-инференс в 0.22.0 примерно в 3 раза быстрее.
+- **Bursts** — `photo.moveToBurst` вручную раскладывает фото по burst-группам Assisted Culling; это техническая операция, не творческая.
+- **Шаблоны печати** — `print.template.folder.create/delete/rename`, `print.template.move`.
+- **Рендеринг** — Process V13/V14: Shadows, отрицательный Texture и Global wheel ближе к Lightroom; Heal привязан к краю spot; V9 warm-green WB fallback; full-size RAW демозаика на white-balanced mosaic. Старые правки могут выглядеть иначе, `develop.updateProcess` не вызывать без просьбы.
+- **Экспорт** — Lanczos-3 downscale и Gaussian luma unsharp mask; HDR PNG через общий encoder; gain map через `craft-gainmap`; точность shutter сохраняется.
+- **Безопасность/библиотека** — ограничение token/XMP expansion, безопаснее чтение сидкаров, бюджет brush dab, отказ дубликатов `.lrcat`, проверки индекса каталога, ~240 МБ меньше на 1 млн фото.
 
 ## Живой UI (только connect-режим)
 
@@ -144,10 +162,12 @@ detail (NR/sharpen/denoise) → optics (профиль, дисторсия, ви
 
 ## Пресеты и дополнения
 
-41 встроенный (9 групп) + 3 point-curve + 8 export. Полные рецепты (какие поля и числа)
-и правила — `references/presets.md`. Агент по умолчанию **воспроизводит пресет числами**,
+41 встроенный (10 групп) + 3 point-curve + 8 export. Полные рецепты (какие поля и числа)
+и правила — `references/presets.md`. В 0.22.0 `apply_preset {amount}` смешивает кривые и
+плавно вводит профили/переключатели; агент по умолчанию **воспроизводит пресет числами**,
 а не применяет его. Что и как импортировать (LUT `.cube`, `.dcp`, локальные эффекты, XMP, SAM 3,
-модели шумоподавления), а также обзор сторонних проектов — `references/addons.md`.
+модели шумоподавления, AI Defringe `.onnx`), а также обзор сторонних проектов —
+`references/addons.md`.
 Инвентаризация установленного: `scripts/addon-inventory.py`.
 
 ## Ловушки
@@ -157,19 +177,30 @@ detail (NR/sharpen/denoise) → optics (профиль, дисторсия, ви
   сервер сам переподключится на следующем вызове. Не запускать второй headless-MCP на той же
   библиотеке: он захватит `catalog.lock` и вытеснит приложение.
 - AI-маски (`object`, `prompt`) требуют SAM 3 (~3.4 ГБ, `segment.model.download {acknowledged:true}`,
-  лицензия Meta). Сейчас не установлен — `sky`, `subject`, `background` работают без него,
-  Object/Describe вернут ошибку с инструкцией.
+  лицензия Meta). `segment.settings {runOn:"auto"|"cpu"}` выбирает backend; `segment.model.status`
+  показывает `backend`. `sky`, `subject`, `background` работают без SAM 3.
+- **AI Defringe** требует установленной `.onnx`-модели (`aiDefringe.models.inspect` →
+  `aiDefringe.models.install {path, model, acknowledged:true}`). `aiDefringe.toggle` включает
+  Amount 100 при первом включении; `aiDefringe.status` показывает model/state. В 0.22.0
+  `optics.aiDefringe` есть в `controls`, но `develop.get` его не показывает — проверять
+  `aiDefringe.status`, не верить одному `get_develop`. Это автоматика: только по явной просьбе.
+- `photo.moveToBurst` работает только на уже culled-фото; один undo-шаг; `burst:"new"` или
+  `null` — новая/без burst.
+- Шаблоны печати: `print.template.folder.create/delete/rename`, `print.template.move`;
+  «User Templates» нельзя удалить/переименовать.
 - `mask.add` для `linear` игнорирует `start/end` — создать и задать форму через
   `mask.update {shape:{...}}` (проверено). Radial/luminanceRange/colorRange принимают параметры.
 - `render_preview` показывает SDR-рендишн; HDR-яркость на экране не видна (приложение тоже
   не умеет HDR-дисплей) — судить по экспорту и по `hdr.*` значениям.
-- Фото на старом процессе рендеринга (`process` в `get_develop`): `develop.updateProcess`
-  **меняет вид** — не вызывать без просьбы.
+- 0.22.0: `process` может быть V13/V14; `develop.updateProcess` **меняет вид** — не вызывать
+  без просьбы. Старые правки могут выглядеть иначе (Shadows / negative Texture / Global wheel,
+  Heal к краю spot, V9 warm-green WB fallback).
 - `export` не перезаписывает оригинал и его XMP — откажет; для тестов писать в temp.
+  0.22.0: Lanczos-3 downscale + Gaussian luma unsharp mask; HDR PNG через общий encoder.
 
 ## Обновление справочников
 
-Версия проверена: 0.21.1 — это последний релиз (релиз 12.11.2026). После обновления LightCraft
+Версия проверена: 0.22.0 — последний релиз (28.11.2026). После обновления LightCraft
 перегенерировать автоматические справки:
 
 ```powershell
@@ -187,13 +218,19 @@ python "~/.config/opencode/skills/lightcraft\scripts\refresh-reference.py"
 - `references/masks-spots.md` — маски (все виды и формы), кисти, точки, red eye, lens blur.
 - `references/hdr.md` — HDR-редактирование, merge, экспорт, проверка.
 - `references/presets.md` — 41 пресет с числами, кривые, export-пресеты.
-- `references/addons.md` — importable дополнения, модели и обзорсторонних проектов.
+- `references/addons.md` — importable дополнения, модели и обзор сторонних проектов.
 - `references/manual-editing.md` — рецепты по жанрам с конкретными числами.
 - `references/export.md` — форматы, размеры, метаданные, watermark, contact sheet.
 - `references/commands-edit.md` — команды редактирования с полными параметрами.
 - `references/commands-rest.md` — каталог, метаданные, печать, слайдшоу, лица.
 - `references/library.md` — карта не-редакторских возможностей (импорт, альбомы, отбор).
-- `scripts/mcp-connect.py` — MCP-обёртка: поднять приложение, затем `mcp --connect`.
+- `references/naming.md` — 3 системы имён (`values`/`settings`/команды) и карта ключей.
+- `references/traps.md` — компактные ловушки.
+- `references/mcp-tools.md` — 17 headless helpers + 11 live UI (connect; 28 total в `tools/list`), `command_run`/`run_command`; `tools/list`.
+- `references/manifest.json` — версия, counts, generated_at.
+- `scripts/mcp-connect.py` — MCP-обёртка: поднять приложение, затем `mcp --compact --connect 127.0.0.1:7980`.
 - `scripts/start-lightcraft-app.ps1` — вручную поднять приложение с `--control 7980`.
 - `scripts/refresh-reference.py` — обновить справочники под новую версию LightCraft.
 - `scripts/addon-inventory.py` — показать установленные пресеты/профили/модели.
+- `scripts/validate-docs.py` — проверка UTF-8/JSON/именования/ссылок/счётчиков/скриптов.
+- `scripts/verify-examples.py` — проверка примеров + `lightcraft-cli render` + ffprobe + `hdrgm`.

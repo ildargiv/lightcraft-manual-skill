@@ -1,6 +1,6 @@
 # LightCraft Manual Editing Skill
 
-> AI 에이전트가 **LightCraft 0.21.1**에서 사진을 **전부 수동으로** 편집하도록 가르치는 스킬입니다. 명시적인 슬라이더 값, 실제 마스크 도형, 실제 포인터 제스처. `Auto`도, 마법도 없습니다.
+> AI 에이전트가 **LightCraft 0.22.0**에서 사진을 **전부 수동으로** 편집하도록 가르치는 스킬입니다. 명시적인 슬라이더 값, 실제 마스크 도형, 실제 포인터 제스처. `Auto`도, 마법도 없습니다.
 
 언어：[English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Português (BR)](README.pt-BR.md) · **한국어**
 
@@ -13,11 +13,13 @@ LightCraft는 내장 MCP 서버를 갖춘 오픈 소스 비파괴 RAW 현상 프
 ```
 ~/.config/opencode/skills/lightcraft/
 ├── SKILL.md                  # 원칙, 작업 흐름, 도구 라우팅, 함정
-├── references/               # 필요할 때 읽는 12개 매뉴얼
+├── references/               # 필요할 때 읽는 15개 매뉴얼
 └── scripts/                  # MCP 실행기, 앱 실행기, 문서 갱신, 애드온 목록
 ```
 
-**392개** 명령, **114개** 현상 슬라이더, 완전한 `develop` JSON 스키마, 모든 마스크 종류, 점 제거, Point Color, HDR, 브래킷 합성, 내보내기, 그리고 **41개 내장 프리셋과 그 실제 수치 레시피**를 다룹니다.
+**407개** 명령, **126개** 현상 슬라이더, 완전한 `develop` JSON 스키마, 모든 마스크 종류, 점 제거, Point Color, HDR, 브래킷 합성, 내보내기, 그리고 **41개 내장 프리셋과 그 실제 수치 레시피**를 다룹니다.
+
+**0.22.0의 새로운 기능:** AI Defringe(9개 명령 + `optics.aiDefringe`), SAM 3 `segment.settings` GPU/CPU, 수동 `photo.moveToBurst`, 인쇄 템플릿 폴더, Process V13/V14 렌더링, Lanczos-3/Gaussian 내보내기, 보안/라이브러리 강화.
 
 ## 설치
 
@@ -26,7 +28,7 @@ git clone https://github.com/ildargiv/lightcraft-manual-skill.git \
   ~/.config/opencode/skills/lightcraft
 ```
 
-에이전트를 재시작해 스킬을 다시 스캔하세요. 요구 사항: LightCraft 0.21.1 이상, Python 3(보조 스크립트에만 필요).
+에이전트를 재시작해 스킬을 다시 스캔하세요. 요구 사항: LightCraft 0.22.0 이상, Python 3(보조 스크립트에만 필요).
 
 ### 실행 중인 앱에 연결(권장)
 
@@ -51,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 ## 우리의 장점
 
 1. **수동 편집은 바람이 아니라 규칙입니다.** `develop.auto`, `develop.autoBwMix`, Auto WB, `crop.autoStraighten`, `geometry.upright auto`, `spot.findDust`/`findBlemishes`, `lensBlur.findSubject`, `preset.apply`, `develop.sync`/`autoSync`, `develop.matchExposure`를 명시적으로 금지합니다. 금지마다 수동 대안(명시적 숫자와 좌표)을 제시합니다.
-2. **프로그램 전체를 포괄.** 매개변수가 있는 392개 명령, 범위/간격/기본값이 있는 114개 슬라이더, 완전한 `develop` 스키마, 10가지 마스크 유형, 브러시, 구성 요소, 점, 적목 현상, Point Color, Lens Blur, 커브, HSL, 컬러 그레이딩, 광학, 지오메트리, 인쇄, 슬라이드쇼, 보관.
+2. **프로그램 전체를 포괄.** 매개변수가 있는 407개 명령, 범위/간격/기본값이 있는 126개 슬라이더, 완전한 `develop` 스키마, 10가지 마스크 유형, 브러시, 구성 요소, 점, 적목 현상, Point Color, Lens Blur, 커브, HSL, 컬러 그레이딩, 광학, 지오메트리, 인쇄, 슬라이드쇼, 보관.
 3. **모든 프리셋을 숫자까지 분해.** 41개 내장 프리셋 각각의 실제 내용(어떤 필드를 어떤 값으로 설정하는지)을 내보냈습니다. 에이전트는 버튼을 누르는 대신 **손으로 룩을 재현**하고 사진에 맞게 조정할 수 있습니다. 포인트 커브 3종과 내보내기 프리셋 8종도 포함됩니다.
 4. **HDR 처음부터 끝까지.** `develop.hdr` + `maxEv` + `hdr.sdr*`, 브래킷 합성(`merge.hdr`, `hdrBatch`, 파노라마), 게인 맵 JPEG 내보내기(ISO 21496-1), 10비트 PQ/HLG AVIF, 16비트 Rec.2020 PQ PNG/JXL, 32비트 float TIFF. ffprobe로 검증: `rgb48be`, `smpte2084`, `bt2020`. 미리보기는 항상 SDR이므로 에이전트는 보이지 않는 HDR을 노출로 "수정"하지 않습니다.
 5. **실시간 UI와 실제 제스처.** connect 모드는 `screenshot`, `click`, `pointer_gesture`, `press_key`를 제공합니다. 에이전트는 LightCraft 창에서 결과를 보고, 정규화된 이미지 좌표로 실제 제스처를 사용해 브러시나 그라데이션을 그릴 수 있습니다.
@@ -77,6 +79,10 @@ powershell -ExecutionPolicy Bypass -File <skills>/lightcraft/scripts/start-light
 | `references/commands-rest.md` | 라이브러리, 메타데이터, 인쇄, 슬라이드쇼, 얼굴 |
 | `references/library.md` | 편집 외 기능 지도 |
 | `references/addons.md` | 애드온, 모델, 커뮤니티 프로젝트 |
+| `references/naming.md` | 세 가지 이름 체계: values, settings, 명령 |
+| `references/traps.md` | 간결한 함정 |
+| `references/mcp-tools.md` | 17개 헬퍼 + 11개 라이브 UI(총 28개) + command_run |
+| `references/manifest.json` | 버전 및 카운트 |
 | `scripts/*` | MCP 실행기, 앱 실행기, 문서 갱신, 애드온 목록 |
 
 Seven Xiaomi 13 Ultra RAW photos from one city shoot, developed by hand. No `develop.auto`,
@@ -156,7 +162,7 @@ lightcraft-cli render examples/01-river-hdr/original.dng -o repro.jpg \
 
 ## 한계
 
-- LightCraft는 alpha(0.21.1)이며 공식 플러그인 API가 아직 없습니다 — "애드온"은 가져온 프리셋/프로필/모델과 외부 유틸리티를 뜻합니다.
+- LightCraft는 alpha(0.22.0)이며 공식 플러그인 API가 아직 없습니다 — "애드온"은 가져온 프리셋/프로필/모델과 외부 유틸리티를 뜻합니다.
 - SAM 3는 포함되지 않습니다(약 3.4GB, Meta 라이선스). Object/Describe 마스크에 필요합니다. Sky/Subject/Background는 없어도 동작합니다.
 - LightCraft는 화면에 HDR을 표시할 수 없습니다. 미리보기는 항상 SDR입니다. HDR은 내보낸 게인 맵 / PQ 파일로 판단하세요.
 - `addons.md`의 서드파티 저장소는 비공식이며 검증되지 않았습니다. 사용 전 코드와 라이선스를 확인하세요.

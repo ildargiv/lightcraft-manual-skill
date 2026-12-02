@@ -1,0 +1,38 @@
+{
+  "lightcraft_version": "0.22.0",
+  "generated_at": "2026-11-30T17:49:39Z",
+  "source": "lightcraft-cli commands --json / controls --json / preset.export / curve.presets / export.presets / mcp tools/list",
+  "counts": {
+    "commands": 407,
+    "sliders": 126,
+    "namespaces": 42,
+    "presets_builtin": 41,
+    "preset_groups": 10,
+    "curve_presets": 3,
+    "export_presets": 8,
+    "mask_families": 10,
+    "helpers_headless": 17,
+    "helpers_connect": 28,
+    "references": 15,
+    "examples": 7
+  },
+  "files": [
+    "commands-edit.md",
+    "commands-rest.md",
+    "controls.md",
+    "presets.md",
+    "develop-json.md",
+    "masks-spots.md",
+    "hdr.md",
+    "manual-editing.md",
+    "export.md",
+    "library.md",
+    "addons.md",
+    "naming.md",
+    "traps.md",
+    "mcp-tools.md",
+    "manifest.json"
+  ],
+  "naming": "values=slider-id(camelCase); settings=nested snake_case; commands=camelCase; see naming.md",
+  "note": "Headless --compact tools/list = 17; connect adds 11 live-UI entries (28 total). AI Defringe commands exist, but no .onnx model is installed; optics.aiDefringe is in controls but develop.get in the 0.22.0 demo does not show it — check aiDefringe.status."
+}

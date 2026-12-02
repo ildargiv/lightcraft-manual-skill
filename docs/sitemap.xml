@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/ru/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/zh-CN/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/es/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/fr/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/de/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/ja/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/pt-BR/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/ko/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/ru/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/zh-CN/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/es/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/fr/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/de/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/ja/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/pt-BR/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/ko/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ildargiv.github.io/lightcraft-manual-skill/llms.txt</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
 </urlset>
