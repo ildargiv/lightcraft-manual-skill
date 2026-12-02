@@ -19,6 +19,13 @@ Scope: improved `lightcraft-manual-skill` in `lightcraft-manual-skill-improved`,
 - Docs/HTML consistency check: every `docs/*/index.html` and `translations/README.*.md` has exactly one 0.22.0 new-feature paragraph and one row for each new reference (`naming.md`, `traps.md`, `mcp-tools.md`, `manifest.json`); parsed HTML has no tag mismatches or unclosed tags.
 - Upstream gallery commit `41f9299` (“Replace river-heavy gallery with diverse city scenes”) is synced: README/docs/translations use the seven city scenes and the current images/settings.
 
+## GitHub publication checks
+
+- Pushed `main` HEAD **`ff2eda8`** (“Make hero copy manual-editing consistent across all languages”) to `https://github.com/ildargiv/lightcraft-manual-skill`.
+- CI run **`46918953228`** → **success**: static checks, PowerShell parse/PSScriptAnalyzer, actionlint.
+- Deploy Pages run **`46918953561`** → **success**. The live page at `https://ildargiv.github.io/lightcraft-manual-skill/` serves the updated title, manual-editing hero copy, “New in LightCraft 0.22.0” section, FAQ, localized pages and `llms.txt`.
+- Repository description, homepage and topics are set for agent and search discovery (`ai-agent`, `claude-code`, `codex`, `llm`, `mcp`, `opencode`, `raw-editing`, `skill`, `photo-editing-agent`).
+
 ## Not verified / limitations
 
 - AI Defringe runtime behavior is **not fully verified** because no `.onnx` model is installed. Only command availability/error behavior was checked.
